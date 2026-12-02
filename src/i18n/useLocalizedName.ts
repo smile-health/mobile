@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
+  getLocalizedActivityName,
   getLocalizedProgramName,
   getLocalizedRoleName,
 } from '@/utils/LocalizedNameUtils'
@@ -8,7 +9,7 @@ import {
 type ProgramInput = Parameters<typeof getLocalizedProgramName>[0]
 
 /**
- * Nama program/role versi bahasa aktif, hanya untuk tampilan.
+ * Nama program/role/aktivitas versi bahasa aktif, hanya untuk tampilan.
  * Lihat `@/utils/LocalizedNameUtils`.
  */
 export const useLocalizedName = () => {
@@ -25,5 +26,11 @@ export const useLocalizedName = () => {
     [language]
   )
 
-  return { language, programName, roleName }
+  const activityName = useCallback(
+    (name: string | null | undefined) =>
+      getLocalizedActivityName(name, language),
+    [language]
+  )
+
+  return { language, programName, roleName, activityName }
 }

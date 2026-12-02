@@ -1,4 +1,5 @@
 import {
+  getLocalizedActivityName,
   getLocalizedProgramName,
   getLocalizedRoleName,
   normalizeLabel,
@@ -79,5 +80,35 @@ describe('getLocalizedRoleName', () => {
   it('returns an empty string for null input', () => {
     expect(getLocalizedRoleName(null, 'ar')).toBe('')
     expect(getLocalizedRoleName(undefined, 'ar')).toBe('')
+  })
+})
+
+describe('getLocalizedProgramName for prod master programs', () => {
+  it('translates programs seeded from the prod master', () => {
+    expect(getLocalizedProgramName({ key: 'Haji', name: 'HAJI' }, 'ar')).toBe(
+      'الحج'
+    )
+    expect(
+      getLocalizedProgramName({ key: 'kesling', name: 'KESEHATAN LINGKUNGAN' }, 'ar')
+    ).toBe('الصحة البيئية')
+    expect(getLocalizedProgramName('KANKER', 'ar')).toBe('السرطان')
+  })
+})
+
+describe('getLocalizedActivityName', () => {
+  it('translates activity names by label', () => {
+    expect(getLocalizedActivityName('Rutin', 'ar')).toBe('روتيني')
+    expect(getLocalizedActivityName('Malaria - Rutin', 'ar')).toBe(
+      'الملاريا - روتيني'
+    )
+    expect(getLocalizedActivityName('Pemeriksaan Air', 'ar')).toBe('فحص المياه')
+  })
+
+  it('keeps unknown names and other languages', () => {
+    expect(getLocalizedActivityName('Aktivitas Baru', 'ar')).toBe(
+      'Aktivitas Baru'
+    )
+    expect(getLocalizedActivityName('Rutin', 'id')).toBe('Rutin')
+    expect(getLocalizedActivityName(null, 'ar')).toBe('')
   })
 })

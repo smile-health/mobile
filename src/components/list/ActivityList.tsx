@@ -1,6 +1,7 @@
 import React, { useCallback } from 'react'
 import { FlatList } from 'react-native'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { Activity } from '@/models/'
 import { AppNotifActivity } from '@/models/notif/AppNotifMaterial'
 import ActivityMaterialItem from './ActivityMaterialItem'
@@ -20,6 +21,7 @@ export default function ActivityList({
   activity,
   materialAlert,
 }: Readonly<ActivityListProps>) {
+  const { activityName } = useLocalizedName()
   const renderItem = useCallback(
     ({ item }) => {
       const showFlag =
@@ -33,13 +35,13 @@ export default function ActivityList({
         <ActivityMaterialItem
           testID={`activity-item-${item.title}`}
           onPress={() => onPress(item)}
-          title={item.name}
+          title={activityName(item.name)}
           showFlag={showFlag}
           activityMaterialAlert={activityMaterialAlert}
         />
       )
     },
-    [activity, onPress, materialAlert]
+    [activity, onPress, materialAlert, activityName]
   )
 
   return (
