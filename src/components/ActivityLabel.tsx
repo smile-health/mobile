@@ -2,6 +2,7 @@ import React from 'react'
 import { Text } from 'react-native'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { getTestID } from '@/utils/CommonUtils'
 
 interface ActivityLabelProps {
@@ -13,6 +14,7 @@ export default function ActivityLabel({
   name,
   className,
 }: Readonly<ActivityLabelProps>) {
+  const { activityName } = useLocalizedName()
   return (
     <Text
       className={cn(
@@ -22,7 +24,7 @@ export default function ActivityLabel({
         className
       )}
       {...getTestID(`ActivityLabel-${name}`)}>
-      {name}
+      {activityName(name)}
     </Text>
   )
 }

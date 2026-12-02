@@ -28,6 +28,21 @@ const PROGRAM_NAMES: Record<string, NameDictionary> = {
       tb: 'السل',
       hiv: 'فيروس نقص المناعة البشرية',
       logistic: 'الأدوية الأساسية',
+      dengue: 'حمى الضنك',
+      dengue_beneficiaries: 'حمى الضنك',
+      'bmhp-skrining': 'الفحص الصحي المجاني (PKG)',
+      cancer: 'السرطان',
+      hepatitis: 'التهاب الكبد',
+      keswa: 'الصحة النفسية',
+      frambusia: 'الداء العليقي',
+      filariasis: 'داء الفيلاريات',
+      diare: 'الإسهال',
+      kusta: 'الجذام',
+      kesga: 'صحة الأسرة',
+      kesling: 'الصحة البيئية',
+      Haji: 'الحج',
+      Antivenom: 'مضاد السموم',
+      rabies: 'داء الكلب',
     },
     byLabel: {
       waste_management: 'إدارة النفايات',
@@ -42,6 +57,21 @@ const PROGRAM_NAMES: Record<string, NameDictionary> = {
       essential_medicines: 'الأدوية الأساسية',
       logistic: 'الأدوية الأساسية',
       global: 'عام',
+      dengue: 'حمى الضنك',
+      pkg: 'الفحص الصحي المجاني (PKG)',
+      kanker: 'السرطان',
+      cancer: 'السرطان',
+      hepatitis: 'التهاب الكبد',
+      kesehatan_jiwa: 'الصحة النفسية',
+      frambusia: 'الداء العليقي',
+      filariasis: 'داء الفيلاريات',
+      diare: 'الإسهال',
+      kusta: 'الجذام',
+      kesehatan_keluarga: 'صحة الأسرة',
+      kesehatan_lingkungan: 'الصحة البيئية',
+      haji: 'الحج',
+      antivenom: 'مضاد السموم',
+      rabies: 'داء الكلب',
     },
   },
 }
@@ -118,4 +148,62 @@ export function getLocalizedRoleName(
   const dictionary = ROLE_NAMES[baseLanguage(language)]
   if (!dictionary) return roleLabel
   return dictionary.byLabel[normalizeLabel(roleLabel)] ?? roleLabel
+}
+
+/**
+ * Nama aktivitas (`ws_activities.name`) juga data backend. Dicocokkan lewat
+ * label saja karena `code` tidak unik (mis. `ori` dipakai "ORI" dan
+ * "ORI/Crash Program").
+ */
+const ACTIVITY_NAMES: Record<string, Record<string, string>> = {
+  ar: {
+    malaria_rutin: 'الملاريا - روتيني',
+    malaria_mbs: 'الملاريا - الفحص الجماعي والعلاج (MBS)',
+    tb_program: 'السل - البرنامج',
+    hiv_program: 'فيروس نقص المناعة البشرية - البرنامج',
+    obat_pkd: 'الأدوية - الخدمات الصحية الأساسية (PKD)',
+    tb_so: 'السل الحساس للأدوية (SO)',
+    tb_ro: 'السل المقاوم للأدوية (RO)',
+    tb_tpt: 'السل - العلاج الوقائي (TPT)',
+    tb_non_oat: 'السل - غير الأدوية المضادة للسل',
+    rutin: 'روتيني',
+    bias: 'التحصين المدرسي (BIAS)',
+    ori: 'الاستجابة لتفشي المرض (ORI)',
+    ori_crash_program: 'الاستجابة لتفشي المرض / برنامج مكثف',
+    kampanye: 'حملة',
+    covid_19: 'كوفيد-19',
+    bian: 'شهر التحصين الوطني (BIAN)',
+    lanjutan_khusus: 'المتابعة والخاص',
+    rabies: 'داء الكلب',
+    pd3i: 'الأمراض التي يمكن الوقاية منها بالتحصين (PD3I)',
+    dengue: 'حمى الضنك',
+    antivenom_program: 'مضاد السموم - البرنامج',
+    bmhp_skrining: 'المستلزمات الطبية الاستهلاكية - الفحص',
+    diare_program: 'الإسهال - البرنامج',
+    filariasis_program: 'داء الفيلاريات - البرنامج',
+    frambusia_program: 'الداء العليقي - البرنامج',
+    gizi_program: 'التغذية - البرنامج',
+    haji_program: 'الحج - البرنامج',
+    hepatitis_program: 'التهاب الكبد - البرنامج',
+    kanker_program: 'السرطان - البرنامج',
+    kia_program: 'صحة الأم والطفل - البرنامج',
+    keswa_program: 'الصحة النفسية - البرنامج',
+    kusta_program: 'الجذام - البرنامج',
+    kesehatan_lingkungan: 'الصحة البيئية',
+    pemeriksaan_air: 'فحص المياه',
+    pemeriksaan_pangan: 'فحص الأغذية',
+    pemeriksaan_udara: 'فحص الهواء',
+    pencegahan_prep: 'الوقاية - العلاج الوقائي قبل التعرض (PrEP)',
+    pengendalian_vektor: 'مكافحة نواقل الأمراض',
+  },
+}
+
+export function getLocalizedActivityName(
+  name: string | null | undefined,
+  language?: string | null
+): string {
+  if (!name) return name ?? ''
+  const dictionary = ACTIVITY_NAMES[baseLanguage(language)]
+  if (!dictionary) return name
+  return dictionary[normalizeLabel(name)] ?? name
 }

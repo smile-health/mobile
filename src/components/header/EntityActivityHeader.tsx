@@ -2,6 +2,7 @@ import React from 'react'
 import { View } from 'react-native'
 import { ParseKeys } from 'i18next'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
 import { InfoRow } from '../list/InfoRow'
@@ -20,11 +21,12 @@ export default function EntityActivityHeader(
     entityLabel = 'label.customer',
   } = props
   const { t } = useLanguage()
+  const { activityName: localizedActivity } = useLocalizedName()
   return (
     <View className={cn(AppStyles.borderBottom, 'bg-paleBlue px-4 py-2')}>
       <InfoRow
         label={t('label.activity')}
-        value={activityName}
+        value={localizedActivity(activityName)}
         labelClassName='text-marine'
         valueClassName='font-mainBold'
       />
