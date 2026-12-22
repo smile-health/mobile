@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import { Pressable, View, Text } from 'react-native'
 import { Icons } from '@/assets/icons'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { IDisposalShipment } from '@/models/disposal/DisposalShipmentList'
 import AppStyles, { flexStyle } from '@/theme/AppStyles'
 import colors from '@/theme/colors'
@@ -21,6 +22,7 @@ interface Props {
 
 function DisposalShipmentItem({ item, isSender, onPress }: Readonly<Props>) {
   const { t } = useLanguage()
+  const { activityName } = useLocalizedName()
   const { id, activity, customer, vendor, status, disposal_items } = item
 
   const entityName = isSender ? customer.name : vendor.name
@@ -42,7 +44,7 @@ function DisposalShipmentItem({ item, isSender, onPress }: Readonly<Props>) {
         <Icons.IcChevronRightActive fill={colors.main()} />
       </View>
       <Text className={AppStyles.textMediumSmall}>
-        {t('label.activity')}: {activity?.name}
+        {t('label.activity')}: {activityName(activity?.name)}
       </Text>
       <View className='flex-row items-center gap-x-1'>
         <Text className={AppStyles.labelRegular} style={flexStyle}>

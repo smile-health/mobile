@@ -64,11 +64,11 @@ export const ENTITY_TYPE = {
 }
 
 export const entityTypeNames = {
-  [ENTITY_TYPE.PROVINCE]: 'Provinsi',
-  [ENTITY_TYPE.CITY]: 'Kota',
-  [ENTITY_TYPE.FASKES]: 'Faskes',
-  [ENTITY_TYPE.PKC]: 'PKC',
-}
+  [ENTITY_TYPE.PROVINCE]: 'entity_type.province',
+  [ENTITY_TYPE.CITY]: 'entity_type.city',
+  [ENTITY_TYPE.FASKES]: 'entity_type.health_facility',
+  [ENTITY_TYPE.PKC]: 'entity_type.primary_health_center',
+} as const
 
 export const COMMON_KEYS = {
   TRANSACTION_ACTIVITY_SELECT: 'TransactionActivitySelect',

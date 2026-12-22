@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import {
   KeyboardAvoidingView,
   Platform,
@@ -15,6 +15,7 @@ import { TextField } from '@/components/forms'
 import InputDate from '@/components/forms/InputDate'
 import HeaderMaterial from '@/components/header/HeaderMaterial'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { CommonObject } from '@/models/Common'
 import { AppStackScreenProps } from '@/navigators'
 import { stockTakingState, useAppSelector } from '@/services/store'
@@ -40,6 +41,7 @@ export default function AddBatchStockTakingScreen({
 }: Props) {
   const { batchList } = route.params
   const { t } = useLanguage()
+  const { activityName } = useLocalizedName()
   const { period, detail, parentMaterial } = useAppSelector(stockTakingState)
 
   const headerProps = getHeaderMaterialProps(detail, parentMaterial)
@@ -75,6 +77,16 @@ export default function AddBatchStockTakingScreen({
       })
     },
     [setValue]
+  )
+
+  // `name` tetap nama asli dari backend; `label` hanya untuk tampilan.
+  const activityOptions = useMemo(
+    () =>
+      (detail.activities ?? []).map((activity) => ({
+        ...activity,
+        label: activityName(activity.name),
+      })),
+    [activityName, detail.activities]
   )
 
   const handleChangeActivity = useCallback(
@@ -147,10 +159,10 @@ export default function AddBatchStockTakingScreen({
               preset='bottom-border'
               name='activity_id'
               control={control}
-              data={detail.activities}
+              data={activityOptions}
               label={t('label.activity')}
               placeholder={t('label.activity')}
-              labelField='name'
+              labelField='label'
               valueField='id'
               onChangeValue={handleChangeActivity}
               errors={errors.activity_id?.message}

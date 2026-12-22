@@ -1,11 +1,8 @@
 import { useMemo, useState } from 'react'
 import { TransactionListFilter } from '@/models/transaction/Transaction'
+import { useActivityOptions } from '@/screens/shared/hooks/useActivityOptions'
 import { useGetTransactionListQuery } from '@/services/apis/transaction.api'
-import {
-  getActivityOption,
-  getMaterialOption,
-  getTrxTypeOption,
-} from '@/services/features'
+import { getMaterialOption, getTrxTypeOption } from '@/services/features'
 import { useAppSelector, workspaceState } from '@/services/store'
 import {
   DATE_FILTER_FORMAT,
@@ -30,7 +27,7 @@ export default function useTransactionList() {
   const { selectedWorkspace } = useAppSelector(workspaceState)
   const isHierarchy = !!selectedWorkspace?.config.material.is_hierarchy_enabled
   const trxTypeList = useAppSelector(getTrxTypeOption)
-  const activityList = useAppSelector(getActivityOption)
+  const activityList = useActivityOptions()
   const materialList = useAppSelector((state) =>
     getMaterialOption(
       state,

@@ -8,6 +8,7 @@ import {
 import { ImageButton } from '@/components/buttons'
 import EmptyState from '@/components/EmptyState'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { StockDetail } from '@/models/shared/Material'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -25,6 +26,7 @@ function SelectActivityStockBottomSheet({
   ...bottomSheetProps
 }: Readonly<Props>) {
   const { t } = useLanguage()
+  const { activityName } = useLocalizedName()
 
   const renderHeader = () => (
     <View className='flex-row items-center'>
@@ -42,7 +44,7 @@ function SelectActivityStockBottomSheet({
         className='py-2'
         onPress={() => onSelectActivity(item)}
         {...getTestID(`ActivityStockItem-${name}`)}>
-        <Text className={AppStyles.textRegular}>{name}</Text>
+        <Text className={AppStyles.textRegular}>{activityName(name)}</Text>
       </TouchableOpacity>
     )
   }

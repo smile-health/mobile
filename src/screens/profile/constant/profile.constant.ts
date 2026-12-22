@@ -118,7 +118,9 @@ export const getDetailSection = (
         },
         {
           label: t('label.type'),
-          value: entityTypeNames[entity.type],
+          value: entityTypeNames[entity.type]
+            ? t(entityTypeNames[entity.type])
+            : undefined,
           id: 'detail-entity-type',
         },
         {

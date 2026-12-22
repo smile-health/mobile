@@ -8,6 +8,7 @@ import {
 import { ImageButton } from '@/components/buttons'
 import EmptyState from '@/components/EmptyState'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { CommonObject } from '@/models/Common'
 import AppStyles, { flexStyle } from '@/theme/AppStyles'
 import { getTestID } from '@/utils/CommonUtils'
@@ -25,6 +26,7 @@ function DetailActivityBottomSheet({
   ...bottomSheetProps
 }: Readonly<Props>) {
   const { t } = useLanguage()
+  const { activityName } = useLocalizedName()
 
   const renderItem: ListRenderItem<CommonObject> = useCallback(
     ({ item }) => (
@@ -33,12 +35,12 @@ function DetailActivityBottomSheet({
         onPress={() => onSelectActivty(item)}
         {...getTestID(`activity-${item.id}`)}>
         <Text className={AppStyles.textMedium} style={flexStyle}>
-          {item.name}
+          {activityName(item.name)}
         </Text>
         <Icons.IcChevronRight />
       </Pressable>
     ),
-    [onSelectActivty]
+    [activityName, onSelectActivty]
   )
 
   const renderEmptyList = useCallback(() => {

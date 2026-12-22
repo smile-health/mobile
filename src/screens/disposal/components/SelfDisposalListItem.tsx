@@ -5,6 +5,7 @@ import ActivityLabel from '@/components/ActivityLabel'
 import { FieldValue } from '@/components/list/FieldValue'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { SelfDisposalListRecord } from '@/models/disposal/SelfDisposalList'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -39,6 +40,7 @@ function StockChangeInfo({ Icon, label, value }) {
 
 function SelfDisposalListItem({ item }: Readonly<SelfDisposalListItemProps>) {
   const { t } = useLanguage()
+  const { activityName } = useLocalizedName()
   const batch = item.disposal_stock.batch
   const { firstname, lastname } = item.user_created
   const itemLabel = disposalItemLabel[DISPOSAL_TYPE.SELF]
@@ -153,7 +155,7 @@ function SelfDisposalListItem({ item }: Readonly<SelfDisposalListItemProps>) {
         <View className='px-3 py-2 bg-catskillWhite rounded border border-lightGreyMinimal'>
           <InfoRow
             label={t('label.taken_from_activity_stock')}
-            value={item.disposal_stock.activity.name}
+            value={activityName(item.disposal_stock.activity.name)}
           />
         </View>
       )}

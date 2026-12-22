@@ -6,7 +6,8 @@ import { useLanguage } from '@/i18n/useLanguage'
 import { IOptions } from '@/models/Common'
 import { IDisposalShipmentFilter } from '@/models/disposal/DisposalShipmentList'
 import { DisposalShipmentStatusCount } from '@/models/disposal/DisposalShipmentStatus'
-import { getActivityOption, getEntityOption } from '@/services/features'
+import { useActivityOptions } from '@/screens/shared/hooks/useActivityOptions'
+import { getEntityOption } from '@/services/features'
 import { useAppSelector } from '@/services/store'
 import { getTestID } from '@/utils/CommonUtils'
 import DisposalShipmentFilterBottomsheet from './DisposalShipmentFilterBottomsheet'
@@ -51,7 +52,7 @@ function DisposalShipmentFilter(props: Readonly<Props>) {
   } = props
   const { t } = useLanguage()
 
-  const activities = useAppSelector(getActivityOption)
+  const activities = useActivityOptions()
   const { customers, vendors } = useAppSelector(getEntityOption)
 
   const [isOpen, setIsOpen] = useState(false)

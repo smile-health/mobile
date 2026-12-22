@@ -5,6 +5,7 @@ import { Button, ImageButton } from '@/components/buttons'
 import { PopupMenu } from '@/components/menu/PopupMenu'
 import { TabItem } from '@/components/tabs/TabItem'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { Activity, BaseEntity, NotifResponse, OrderStatusData } from '@/models'
 import { resetFilter, setOrderFilter } from '@/services/features/order.slice'
 import { orderState, useAppDispatch, useAppSelector } from '@/services/store'
@@ -226,6 +227,7 @@ export const OrderFilter = forwardRef<OrderStatusRef, OrderFilterProps>(
     ref
   ) {
     const { t } = useLanguage()
+    const { activityName } = useLocalizedName()
     const dispatch = useAppDispatch()
     const { filter } = useAppSelector(orderState)
 
@@ -268,8 +270,8 @@ export const OrderFilter = forwardRef<OrderStatusRef, OrderFilterProps>(
       [customer]
     )
     const activityMap = useMemo(
-      () => new Map(activities.map((a) => [a.id, a.name])),
-      [activities]
+      () => new Map(activities.map((a) => [a.id, activityName(a.name)])),
+      [activities, activityName]
     )
 
     // ✅ REFACTOR: Use extracted hooks

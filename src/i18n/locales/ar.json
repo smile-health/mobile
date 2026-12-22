@@ -658,7 +658,7 @@
     "review_transaction": "مراجعة المعاملة",
     "list_transaction": "قائمة المعاملات",
     "spending_entry": "تم تسجيل الإنفاق من {{value}}",
-    "add_entry": "تم إدخال المعاملة {{value}",
+    "add_entry": "تم إدخال المعاملة {{value}}",
     "enter_consumption_quantity": "أدخل كمية التوزيع للميل الأخير",
     "transaction_label": {
       "add_stock": "تم إدخال كمية إضافة المخزون {{qty}}",
@@ -743,7 +743,8 @@
       "on_range": "ضمن النطاق: المخزون المتاح بين الحد الأدنى والحد الأقصى",
       "over": "تجاوز: المخزون المتاح أعلى من الحد الأقصى"
     },
-    "material_info": "معلومات المادة"
+    "material_info": "معلومات المادة",
+    "material_info_detail": "كمية مخزون المواد الفعّالة المراد التخلص منها هي مجموع كميات جميع المواد ذات العلامات التجارية التابعة لها."
   },
   "notification": {
     "list_title": "أحدث إشعار",
@@ -773,7 +774,8 @@
     "date": "تاريخ المطابقة",
     "validation": {
       "no_duplicate_reason_action": "لا يمكن أن يتكرر السبب والإجراء",
-      "action_reason_required": "لا يمكن أن يكون السبب والإجراء فارغين"
+      "action_reason_required": "لا يمكن أن يكون السبب والإجراء فارغين",
+      "reason_action_required": "لا يمكن أن يكون السبب والإجراء فارغين"
     }
   },
   "transfer_stock": {
@@ -1093,5 +1095,11 @@
     },
     "smile_help_desk": "مكتب مساعدة SMILE",
     "scan_barcode_message": "امسح هذا الباركود للاتصال بجهة اتصال مكتب المساعدة"
+  },
+  "entity_type": {
+    "province": "المقاطعة",
+    "city": "المدينة/المنطقة",
+    "health_facility": "المرفق الصحي",
+    "primary_health_center": "مركز الرعاية الصحية الأولية"
   }
 }

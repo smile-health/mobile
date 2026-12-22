@@ -104,7 +104,8 @@
     "view_list_ticket": "Daftar Laporan Kejadian",
     "review_self_disposal": "Tinjau Pemusnahan Mandiri",
     "review_disposal_shipment": "Tinjau Pengiriman Pemusnahan",
-    "cancel_report": "Laporan Pembatalan"
+    "cancel_report": "Laporan Pembatalan",
+    "create_ticket": "Buat Tiket"
   },
   "section": {
     "user_info": "Info Pengguna",
@@ -698,7 +699,8 @@
       "reduce_stock": "Kuantitas Kurangi Stok",
       "discard": "Kuantitas Pembuangan",
       "consumption": "Kuantitas Distribusi Akhir",
-      "return": "Kuantitas Pengembalian"
+      "return": "Kuantitas Pengembalian",
+      "cancel_discard": "Kuantitas Pembatalan Pembuangan"
     },
     "amount": {
       "add_stock": "Jumlah Tambah Stok",
@@ -797,7 +799,8 @@
     "date": "Tanggal Rekonsiliasi",
     "validation": {
       "no_duplicate_reason_action": "Alasan dan aksi tidak boleh duplikat",
-      "reason_action_required": "Alasan dan aksi tidak boleh kosong"
+      "reason_action_required": "Alasan dan aksi tidak boleh kosong",
+      "action_reason_required": "Alasan dan aksi tidak boleh kosong"
     }
   },
   "transfer_stock": {
@@ -1068,7 +1071,8 @@
     "no_comments": "Tidak ada komentar tersedia",
     "view_packing_slip_link": "Lihat Link Packing Slip",
     "total_items": "Total: {{totalItems}} item(s)",
-    "quantity": "Kuantitas"
+    "quantity": "Kuantitas",
+    "order_type": "Tipe Pesanan"
   },
   "success": {
     "ticket_reviewed": "Laporan Kejadian berhasil ditinjau",
@@ -1129,5 +1133,11 @@
     },
     "smile_help_desk": "SMILE Help Desk",
     "scan_barcode_message": "Pindai Barcode ini untuk menghubungkan kontak Helpdesk"
+  },
+  "entity_type": {
+    "province": "Provinsi",
+    "city": "Kota",
+    "health_facility": "Faskes",
+    "primary_health_center": "PKC"
   }
 }

@@ -3,6 +3,7 @@ import { View, Text } from 'react-native'
 import ActivityLabel from '@/components/ActivityLabel'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { CommonObject } from '@/models/Common'
 import {
   TransactionPatient,
@@ -34,6 +35,7 @@ function TransactionItemBatchDetail({
   patients,
 }: Readonly<Props>) {
   const { t } = useLanguage()
+  const { activityName } = useLocalizedName()
   const { year, price, budget_source } = purchase
   const isPurchase = !!purchase?.id
   const hasPatient = patients.length > 0
@@ -90,7 +92,7 @@ function TransactionItemBatchDetail({
       ) : (
         <InfoRow
           label={t('label.taken_from_activity_stock')}
-          value={activity.name}
+          value={activityName(activity.name)}
         />
       )}
       {hasPatient &&
