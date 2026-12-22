@@ -8,6 +8,7 @@ import {
 import { ImageButton } from '@/components/buttons'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { Stock } from '@/models/shared/Material'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -24,6 +25,7 @@ function ReconciliationDetailBottomSheet({
   ...props
 }: Readonly<Props>) {
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
   const { budget_source, year, price, total_price } = stock
 
   return (
@@ -51,7 +53,7 @@ function ReconciliationDetailBottomSheet({
           </Text>
           <InfoRow
             label={t('label.budget_source')}
-            value={budget_source?.name ?? '-'}
+            value={masterName(budget_source?.name) || '-'}
             valueClassName='font-mainBold'
           />
           <InfoRow

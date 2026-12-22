@@ -10,6 +10,7 @@ import { useForm } from 'react-hook-form'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Icons } from '@/assets/icons'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { IOptions } from '@/models/Common'
 import AppStyles from '@/theme/AppStyles'
 import colors from '@/theme/colors'
@@ -64,6 +65,7 @@ function PickerSelectBottomSheet({
   const [localLoading, setLocalLoading] = useState(false)
 
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
   const insets = useSafeAreaInsets()
 
   const { watch, control, setValue } = useForm({
@@ -87,10 +89,13 @@ function PickerSelectBottomSheet({
   const filteredData = useMemo(() => {
     if (useApiSearch) return data
 
+    const keyword = searchLabel.toLowerCase()
     return data.filter((d) =>
-      d?.label?.toLowerCase().includes(searchLabel.toLowerCase())
+      [d?.label, masterName(d?.label)].some((label) =>
+        label?.toLowerCase().includes(keyword)
+      )
     )
-  }, [data, searchLabel, useApiSearch])
+  }, [data, masterName, searchLabel, useApiSearch])
 
   const handleSelectItem = (item: IOptions) => {
     onSelect(item)
@@ -172,7 +177,7 @@ function PickerSelectBottomSheet({
         onPress={() => handleSelectItem(item)}
         {...getTestID(`${itemTestID}-${index}`)}>
         <Text className={cn(className.itemLabel, isNewMaterial && 'text-main')}>
-          {item.label}
+          {masterName(item.label)}
         </Text>
         <RadioButton
           selected={selected}

@@ -2,6 +2,7 @@ import React, { memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Icons } from '@/assets/icons'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { EventReportItem } from '@/models/order/EventReport'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -19,8 +20,9 @@ export const TicketItem = memo(function TicketItem({
   onPress,
 }: TicketItemProps) {
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
-  const labelText = `${item.status} at `
+  const labelText = `${masterName(item.status)} ${t('label.at')} `
   const title = `LK-${item.id}`
   const arrivedDate = convertString(item.arrived_date ?? '', SHORT_DATE_FORMAT)
   const createdDate = convertString(

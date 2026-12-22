@@ -60,7 +60,7 @@ function TransactionItem({
   } = item
 
   const { t } = useLanguage()
-  const { programName: localizeProgram } = useLocalizedName()
+  const { programName: localizeProgram, masterName } = useLocalizedName()
 
   const isTransferStock = transaction_type.id == TRANSACTION_TYPE.TRANSFER_STOCK
 
@@ -82,7 +82,7 @@ function TransactionItem({
     <View className={className.container}>
       <View className='flex-row items-center'>
         <Text className={className.transactionType}>
-          {transaction_type.title}
+          {masterName(transaction_type.title)}
         </Text>
         <Text className={className.createdAt}>
           {convertString(created_at, SHORT_DATE_TIME_FORMAT)}
@@ -133,7 +133,7 @@ function TransactionItem({
             value={
               transaction_reason.is_other
                 ? other_reason
-                : transaction_reason.title
+                : masterName(transaction_reason.title)
             }
           />
         )}

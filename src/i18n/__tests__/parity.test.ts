@@ -5,6 +5,7 @@ import {
   PROGRAM_NAMES,
   ROLE_NAMES,
 } from '@/utils/LocalizedNameUtils'
+import { MASTER_NAMES } from '@/utils/MasterNames'
 import ar from '../locales/ar.json'
 import en from '../locales/en.json'
 import id from '../locales/id.json'
@@ -125,6 +126,8 @@ describe('backend name dictionaries', () => {
       sorted(ROLE_NAMES.ar.byLabel)
     )
     expect(sorted(ACTIVITY_NAMES[lang])).toEqual(sorted(ACTIVITY_NAMES.ar))
+    expect(sorted(MASTER_NAMES[lang])).toEqual(sorted(MASTER_NAMES.ar))
+    expect(Object.values(MASTER_NAMES[lang]).every((n) => n.trim())).toBe(true)
   })
 
   it('has no empty or Indonesian English names', () => {
@@ -133,6 +136,7 @@ describe('backend name dictionaries', () => {
       ...Object.values(PROGRAM_NAMES.en.byLabel),
       ...Object.values(ROLE_NAMES.en.byLabel),
       ...Object.values(ACTIVITY_NAMES.en),
+      ...Object.values(MASTER_NAMES.en),
     ]
     expect(names.filter((n) => !n.trim() || INDONESIAN_WORDS.test(n))).toEqual(
       []

@@ -25,6 +25,7 @@ const StockInfo = ({
   totalPrice,
 }) => {
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
   return (
     <View className='px-3 py-2 rounded bg-catskillWhite gap-y-1 border border-lightGreyMinimal'>
       <View className='flex-row items-center'>
@@ -51,7 +52,10 @@ const StockInfo = ({
           />
         </React.Fragment>
       )}
-      <InfoRow label={t('label.budget_source')} value={budgetSourceName} />
+      <InfoRow
+        label={t('label.budget_source')}
+        value={masterName(budgetSourceName)}
+      />
       <InfoRow
         label={t('label.price')}
         value={price ? numberFormat(price) : '-'}

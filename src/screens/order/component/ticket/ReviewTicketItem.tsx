@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { TFunction } from 'i18next'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { Reason } from '@/models/order/Reason'
 import { TicketMaterial } from '@/models/order/Ticket'
 import AppStyles from '@/theme/AppStyles'
@@ -26,6 +27,7 @@ const ReviewTicketItem: React.FC<ReviewTicketItemProps> = ({
   reasonOptions,
   handleDelete,
 }) => {
+  const { masterName } = useLocalizedName()
   const hasBatches = Array.isArray(item?.batches) && item?.batches?.length > 0
 
   const reasonLabel = findReasonLabel(item.reason ?? '', reasonOptions)
@@ -88,14 +90,16 @@ const ReviewTicketItem: React.FC<ReviewTicketItemProps> = ({
             <Text className={cn(AppStyles.textRegularSmall, 'text-mediumGray')}>
               {t('label.reason')}
             </Text>
-            <Text className={AppStyles.textRegularSmall}>{reasonLabel}</Text>
+            <Text className={AppStyles.textRegularSmall}>
+              {masterName(reasonLabel)}
+            </Text>
           </View>
           <View className='my-2 flex-row justify-between'>
             <Text className={cn(AppStyles.textRegularSmall, 'text-mediumGray')}>
               {t('label.detail_reason')}
             </Text>
             <Text className={AppStyles.textRegularSmall}>
-              {detailReasonLabel}
+              {masterName(detailReasonLabel)}
             </Text>
           </View>
 

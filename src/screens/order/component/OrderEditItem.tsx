@@ -5,6 +5,7 @@ import { TextField } from '@/components/forms'
 import { InfoRow } from '@/components/list/InfoRow'
 import Separator from '@/components/separator/Separator'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
 import { getTestID, numberFormat } from '@/utils/CommonUtils'
@@ -30,6 +31,7 @@ export const OrderEditItem = ({
   dataReason,
 }: OrderEditItemProps) => {
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   const ORDER_REASONS = t('order.order_reasons', { returnObjects: true })
 
@@ -86,8 +88,8 @@ export const OrderEditItem = ({
   const isOtherReason = reasonId === OTHER_REASON_ID
 
   const reasonValue = isOtherReason
-    ? otherReasonText
-    : item?.reason?.name || '-'
+    ? (otherReasonText ?? '')
+    : masterName(item?.reason?.name) || '-'
 
   const errorMessage = isEdit ? '' : errors.qty?.message
 

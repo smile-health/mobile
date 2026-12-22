@@ -14,6 +14,8 @@
  * kunci pencarian.
  */
 
+import { MASTER_NAMES } from './MasterNames'
+
 type NameDictionary = {
   byKey?: Record<string, string>
   byLabel: Record<string, string>
@@ -479,4 +481,19 @@ export function getLocalizedActivityName(
   const dictionary = ACTIVITY_NAMES[baseLanguage(language)]
   if (!dictionary) return name
   return dictionary[normalizeLabel(name)] ?? name
+}
+
+/**
+ * Nama master data (tipe/alasan transaksi, metode pemusnahan, sumber anggaran,
+ * dst.): aktivitas dulu, lalu `MASTER_NAMES`, sama seperti di web. Kalau tidak
+ * dikenal, nama asli dikembalikan.
+ */
+export function getLocalizedMasterName(
+  name: string | null | undefined,
+  language?: string | null
+): string {
+  if (!name) return name ?? ''
+  const lang = baseLanguage(language)
+  const key = normalizeLabel(name)
+  return ACTIVITY_NAMES[lang]?.[key] ?? MASTER_NAMES[lang]?.[key] ?? name
 }

@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Text } from 'react-native'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { ReasonOption } from '@/models/Common'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -62,6 +63,7 @@ export const OrderReviewItem: React.FC<OrderReviewItemProps> = ({
   dataReason,
 }) => {
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   const getReasonLabel = (reasonId: string | number, otherReason: string) => {
     // case other reason
@@ -70,7 +72,7 @@ export const OrderReviewItem: React.FC<OrderReviewItemProps> = ({
       (reason) => reason.reason_id === Number(reasonId)
     )
 
-    return found?.value ?? ''
+    return masterName(found?.value)
   }
 
   const hasMaterialHierarchy = !!item?.material_hierarchy?.length

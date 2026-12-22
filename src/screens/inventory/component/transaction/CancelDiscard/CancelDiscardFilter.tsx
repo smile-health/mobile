@@ -6,6 +6,7 @@ import DateRangePickerChip from '@/components/filter/DateRangePickerChip'
 import { ActivityHeader } from '@/components/header/ActivityHeader'
 import MaterialItem from '@/components/list/MaterialItem'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { StockItem } from '@/models/shared/Material'
 import { TransactionDiscardFilter } from '@/models/transaction/Transaction'
 import { getTrxReasons } from '@/services/features'
@@ -29,6 +30,7 @@ function CancelDiscardFilter({
 }: Readonly<Props>) {
   const { material, details, total_qty, updated_at, max, min } = stock
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   const trxReasons = useAppSelector((state) =>
     getTrxReasons(state, TRANSACTION_TYPE.DISCARDS)
@@ -44,8 +46,8 @@ function CancelDiscardFilter({
     const reason = trxReasons.find(
       (tr) => tr.value === filter?.transaction_reason_id
     )
-    return reason?.label
-  }, [filter?.transaction_reason_id, trxReasons])
+    return reason && masterName(reason.label)
+  }, [filter?.transaction_reason_id, masterName, trxReasons])
 
   const FilterIcon = reasonText ? Icons.IcFilterFilled : Icons.IcFilterOutlined
 

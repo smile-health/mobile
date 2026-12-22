@@ -15,6 +15,7 @@ import { InfoRow } from '@/components/list/InfoRow'
 import LoadingDialog from '@/components/LoadingDialog'
 import { RefreshHomeAction } from '@/components/toolbar/actions/RefreshHomeAction'
 import { useToolbar } from '@/components/toolbar/hooks/useToolbar'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import AppStyles, { flexStyle } from '@/theme/AppStyles'
 import colors from '@/theme/colors'
 import { cn } from '@/theme/theme-config'
@@ -50,6 +51,8 @@ export default function AddReconciliationTypeScreen() {
     actual_qty,
     reconciliation_category_label: categoryLabel,
   } = form
+  const { masterName } = useLocalizedName()
+  const categoryName = masterName(categoryLabel)
 
   const renderActionReasonForm = useCallback(
     (index) => {
@@ -109,7 +112,7 @@ export default function AddReconciliationTypeScreen() {
             <View className='bg-white p-4 gap-y-2'>
               <Text className={AppStyles.textBold}>{materialName}</Text>
               <View className='gap-y-2 p-2 rounded-sm border border-quillGrey'>
-                <Text className={AppStyles.textRegular}>{categoryLabel}</Text>
+                <Text className={AppStyles.textRegular}>{categoryName}</Text>
                 <InfoRow
                   label={t('common.smile')}
                   value={numberFormat(recorded_qty)}
@@ -118,9 +121,9 @@ export default function AddReconciliationTypeScreen() {
               <InputNumber
                 name='actual_qty'
                 control={methods.control}
-                label={t('reconciliation.real_input', { type: categoryLabel })}
+                label={t('reconciliation.real_input', { type: categoryName })}
                 placeholder={t('reconciliation.real_input', {
-                  type: categoryLabel,
+                  type: categoryName,
                 })}
                 labelClassName='capitalize'
                 onChangeText={handleChangeActualQty}

@@ -8,6 +8,7 @@ import CollapsableContainer from '@/components/CollapsableContainer'
 import { InputNumber } from '@/components/forms'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { BatchType } from '@/models/transaction/TransactionCreate'
 import AppStyles, { flexStyle } from '@/theme/AppStyles'
 import { getTestID, numberFormat } from '@/utils/CommonUtils'
@@ -31,6 +32,7 @@ function TransferStockFormItem({
   onToggleDetail,
 }: Readonly<Props>) {
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   const {
     control,
@@ -118,7 +120,7 @@ function TransferStockFormItem({
         <View className='border-t border-quillGrey' />
         <InfoRow
           label={t('label.budget_source')}
-          value={budget_source?.label ?? '-'}
+          value={masterName(budget_source?.label) || '-'}
         />
         <InfoRow label={t('label.price')} value={numberFormat(price) ?? '-'} />
         <InfoRow

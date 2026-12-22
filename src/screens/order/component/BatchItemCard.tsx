@@ -2,6 +2,7 @@ import React from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { Feather } from '@expo/vector-icons'
 import { TFunction } from 'i18next'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { TicketBatch, TicketMaterial } from '@/models/order/Ticket'
 import { getReasons } from '@/services/features/ticketReason.slice'
 import { useAppSelector } from '@/services/store'
@@ -31,6 +32,7 @@ const BatchInfo = React.memo(
     editable = false,
     showBatchCode = true,
   }: BatchInfoProps) => {
+    const { masterName } = useLocalizedName()
     const formattedDate = convertString(batch.expired_date, SHORT_DATE_FORMAT)
 
     const showBatch = batch.batch_code && showBatchCode
@@ -61,7 +63,7 @@ const BatchInfo = React.memo(
         <View className='flex-row justify-between mb-2'>
           <Text className='text-xs text-gray-500'>{t('label.reason')}</Text>
           <Text className='text-xs text-gray-700 font-medium'>
-            {reasonLabel ?? batch.reason}
+            {masterName(reasonLabel ?? batch.reason)}
           </Text>
         </View>
         <View className='flex-row justify-between'>
@@ -69,7 +71,7 @@ const BatchInfo = React.memo(
             {t('label.detail_reason')}
           </Text>
           <Text className='text-xs text-gray-700 font-medium'>
-            {detailReasonLabel ?? batch.detail_reason}
+            {masterName(detailReasonLabel ?? batch.detail_reason)}
           </Text>
         </View>
       </View>

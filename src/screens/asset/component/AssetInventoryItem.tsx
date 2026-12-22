@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { Icons } from '@/assets/icons'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { AssetInventory } from '@/models/asset-inventory/AssetInventory'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -35,8 +36,10 @@ function AssetInventoryItem({ item }: { readonly item: AssetInventory }) {
   const navigation = useNavigation()
 
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
-  const assetType = item.asset_type.name ?? item.other_asset_type_name
+  const assetType =
+    masterName(item.asset_type.name) || item.other_asset_type_name
   const assetModel = item.asset_model?.name ?? item.other_asset_model_name
   const manufacturer = item.manufacture?.name ?? item.other_manufacture_name
 
@@ -71,7 +74,7 @@ function AssetInventoryItem({ item }: { readonly item: AssetInventory }) {
         {item?.working_status?.id ? (
           <View className={getStatusBadgeStyle(item.working_status.id)}>
             <Text className={getStatusTextStyle(item.working_status.id)}>
-              {item?.working_status.name ?? '-'}
+              {masterName(item?.working_status.name) || '-'}
             </Text>
           </View>
         ) : (

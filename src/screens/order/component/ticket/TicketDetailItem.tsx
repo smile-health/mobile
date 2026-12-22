@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Text } from 'react-native'
 import { TFunction } from 'i18next'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { EventReportDetailItem } from '@/models/order/EventReportDetail'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -12,6 +13,7 @@ interface TicketDetailItemProps {
 }
 
 const TicketDetailItem: React.FC<TicketDetailItemProps> = ({ item, t }) => {
+  const { masterName } = useLocalizedName()
   return (
     <View className='p-4 mx-4 my-2 border border-whiteTwo rounded-sm bg-white'>
       <Text className={cn(AppStyles.textBoldSmall, 'mb-2 text-darkGray')}>
@@ -48,13 +50,15 @@ const TicketDetailItem: React.FC<TicketDetailItemProps> = ({ item, t }) => {
             <Text className={cn(AppStyles.textRegularSmall, 'text-mediumGray')}>
               {t('label.reason')}
             </Text>
-            <Text className='text-darkGray'>{item.reason}</Text>
+            <Text className='text-darkGray'>{masterName(item.reason)}</Text>
           </View>
           <View className='flex-row justify-between'>
             <Text className={cn(AppStyles.textRegularSmall, 'text-mediumGray')}>
               {t('order.detail')}
             </Text>
-            <Text className='text-darkGray'>{item.child_reason}</Text>
+            <Text className='text-darkGray'>
+              {masterName(item.child_reason)}
+            </Text>
           </View>
         </View>
       </View>

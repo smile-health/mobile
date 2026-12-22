@@ -3,6 +3,7 @@ import { View, Text } from 'react-native'
 import { Button } from '@/components/buttons'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { ReconciliationItem } from '@/models/reconciliation/ReconciliationList'
 import AppStyles from '@/theme/AppStyles'
 import { getTestID, numberFormat } from '@/utils/CommonUtils'
@@ -21,6 +22,8 @@ function ReconciliationHistoryTypeItem({
 }: Readonly<Props>) {
   const { t } = useLanguage()
   const { actual_qty, reconciliation_category_label, recorded_qty, id } = item
+  const { masterName } = useLocalizedName()
+  const categoryName = masterName(reconciliation_category_label)
 
   const { data, detail, openBottomSheet, isLoading, toggleBottomSheet } =
     useReconciliationDetail(reconciliationId, id)
@@ -29,12 +32,10 @@ function ReconciliationHistoryTypeItem({
   return (
     <React.Fragment>
       <View className='border border-quillGrey py-3 px-2 gap-y-2 rounded-sm mb-2'>
-        <Text className={AppStyles.textBold}>
-          {reconciliation_category_label}
-        </Text>
+        <Text className={AppStyles.textBold}>{categoryName}</Text>
         <InfoRow
           label={t('reconciliation.real_input', {
-            type: reconciliation_category_label,
+            type: categoryName,
           })}
           value={numberFormat(actual_qty)}
         />
@@ -63,7 +64,7 @@ function ReconciliationHistoryTypeItem({
         recordedQty={recorded_qty}
         period={getDateRangeText(data?.start_date, data?.end_date) ?? '-'}
         updatedAt={data?.updated_at}
-        category={reconciliation_category_label}
+        category={categoryName}
         detail={detail}
         isOpen={openBottomSheet}
         isLoading={isLoading}

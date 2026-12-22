@@ -143,7 +143,7 @@ function ReturnHealthFacilityForm({
               {t('label.patient_identity')}
             </Text>
             <PatientItem
-              identityType={identityTypeNames[patient?.identity_type ?? 0]}
+              identityType={t(identityTypeNames[patient?.identity_type ?? 0])}
               patientID={patient?.patient_id ?? ''}
               phoneNumber={patient?.phone_number ?? ''}
             />

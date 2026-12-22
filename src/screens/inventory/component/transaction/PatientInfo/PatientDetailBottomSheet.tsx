@@ -9,6 +9,7 @@ import {
 import { ImageButton } from '@/components/buttons'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { CreateTransaction } from '@/models/transaction/TransactionCreate'
 import { identityTypeNames } from '@/screens/inventory/constant/transaction.constant'
 import { getVaccineSequenceName } from '@/screens/inventory/helpers/TransactionHelpers'
@@ -43,6 +44,7 @@ function PatientDetailBottomSheet({
   const { rabiesSequences } = useAppSelector(vaccineSequenceState)
   const { activeMenu } = useAppSelector(homeState)
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   const {
     created_at,
@@ -115,7 +117,7 @@ function PatientDetailBottomSheet({
               <Text
                 className={cn(AppStyles.textRegularSmall, 'text-main')}
                 style={flexStyle}>
-                {transactionName}
+                {masterName(transactionName)}
               </Text>
               <Text className={AppStyles.textRegularSmall}>
                 {convertString(created_at, DATE_TIME_FORMAT)}

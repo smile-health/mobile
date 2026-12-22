@@ -1,6 +1,7 @@
 import React from 'react'
 import { View, Text } from 'react-native'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { ReasonOption } from '@/models/Common'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -25,6 +26,7 @@ export const OrderReviewSubItem: React.FC<OrderReviewSubItemProps> = ({
   dataReason,
 }) => {
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   const showReasonSection =
     isReason &&
@@ -42,7 +44,7 @@ export const OrderReviewSubItem: React.FC<OrderReviewSubItemProps> = ({
     const found = dataReason?.find(
       (reason) => reason.reason_id === Number(reasonId)
     )
-    return found?.value ?? ''
+    return masterName(found?.value)
   }
 
   return (

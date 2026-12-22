@@ -11,6 +11,7 @@ import { Icons } from '@/assets/icons'
 import { Button } from '@/components/buttons'
 import { useToolbar } from '@/components/toolbar/hooks/useToolbar'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { AppStackScreenProps } from '@/navigators'
 import AppStyles from '@/theme/AppStyles'
 import colors from '@/theme/colors'
@@ -30,6 +31,7 @@ export default function AssetInventoryDetailScreen({
   const { id } = route.params
 
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   const {
     assetDetail,
@@ -48,7 +50,8 @@ export default function AssetInventoryDetailScreen({
 
     return {
       assetType: getValue(
-        assetDetail?.asset_type?.name,
+        assetDetail?.asset_type?.name &&
+          masterName(assetDetail.asset_type.name),
         assetDetail?.other_asset_type_name
       ),
       assetModel: getValue(
@@ -60,7 +63,8 @@ export default function AssetInventoryDetailScreen({
         assetDetail?.other_manufacture_name
       ),
       budgetSource: getValue(
-        assetDetail?.budget_source?.name,
+        assetDetail?.budget_source?.name &&
+          masterName(assetDetail.budget_source.name),
         assetDetail?.other_budget_source_name
       ),
       borrowedFrom: getValue(
@@ -87,7 +91,7 @@ export default function AssetInventoryDetailScreen({
         ),
       },
     }
-  }, [assetDetail, t])
+  }, [assetDetail, masterName, t])
 
   useToolbar({ title: t('asset.asset_inventory_detail') })
 
@@ -169,7 +173,7 @@ export default function AssetInventoryDetailScreen({
               className={getStatusBadgeStyle(assetDetail.working_status.id)}>
               <Text
                 className={getStatusTextStyle(assetDetail.working_status.id)}>
-                {assetDetail?.working_status.name ?? '-'}
+                {masterName(assetDetail?.working_status.name) || '-'}
               </Text>
             </View>
           </View>
@@ -221,7 +225,7 @@ export default function AssetInventoryDetailScreen({
             />
             <InfoAssetRow
               label={t('asset.ownership_status')}
-              value={assetDetail.ownership?.name}
+              value={masterName(assetDetail.ownership?.name)}
             />
             <InfoAssetRow
               label={t('asset.borrowed_from')}
@@ -259,7 +263,7 @@ export default function AssetInventoryDetailScreen({
             </Text>
             <InfoAssetRow
               label={t('asset.electricity_availability_time')}
-              value={assetDetail.electricity?.name ?? '-'}
+              value={masterName(assetDetail.electricity?.name) || '-'}
             />
           </View>
 
@@ -295,7 +299,7 @@ export default function AssetInventoryDetailScreen({
             />
             <InfoAssetRow
               label={t('asset.calibration_schedule')}
-              value={assetDetail.calibration?.name ?? '-'}
+              value={masterName(assetDetail.calibration?.name) || '-'}
             />
             <InfoAssetRow
               label={t('asset.vendor')}
@@ -316,7 +320,7 @@ export default function AssetInventoryDetailScreen({
             />
             <InfoAssetRow
               label={t('asset.maintenance_schedule')}
-              value={assetDetail.maintenance?.name ?? '-'}
+              value={masterName(assetDetail.maintenance?.name) || '-'}
             />
             <InfoAssetRow
               label={t('asset.vendor')}
