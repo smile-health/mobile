@@ -223,11 +223,9 @@ export default function ProfileScreen({ navigation }: Props) {
 
       {/* Footer */}
       <View className='gap-4 p-4'>
-        <Text
-          className={cn(
-            AppStyles.textRegular,
-            'text-mediumGray'
-          )}>{`Version ${appVersion}`}</Text>
+        <Text className={cn(AppStyles.textRegular, 'text-mediumGray')}>
+          {t('label.app_version', { version: appVersion })}
+        </Text>
         <Button
           onPress={handleOpenLogoutDialog}
           RightIcon={Icons.IcLogout}

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { Feather } from '@expo/vector-icons'
 import { TFunction } from 'i18next'
@@ -6,6 +6,8 @@ import { TicketBatch, TicketMaterial } from '@/models/order/Ticket'
 import { getReasons } from '@/services/features/ticketReason.slice'
 import { useAppSelector } from '@/services/store'
 import { numberFormat } from '@/utils/CommonUtils'
+import { SHORT_DATE_FORMAT } from '@/utils/Constants'
+import { convertString } from '@/utils/DateFormatUtils'
 import {
   findDetailReasonLabel,
   findReasonLabel,
@@ -20,12 +22,6 @@ type BatchInfoProps = {
   showBatchCode?: boolean
 }
 
-const DATE_FORMAT_OPTIONS: Intl.DateTimeFormatOptions = {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
-} as const
-
 const BatchInfo = React.memo(
   ({
     batch,
@@ -35,11 +31,7 @@ const BatchInfo = React.memo(
     editable = false,
     showBatchCode = true,
   }: BatchInfoProps) => {
-    const formattedDate = useMemo(() => {
-      return new Date(batch.expired_date)
-        .toLocaleDateString('en-GB', DATE_FORMAT_OPTIONS)
-        .toUpperCase()
-    }, [batch.expired_date])
+    const formattedDate = convertString(batch.expired_date, SHORT_DATE_FORMAT)
 
     const showBatch = batch.batch_code && showBatchCode
 

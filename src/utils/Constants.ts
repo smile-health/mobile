@@ -18,12 +18,14 @@ export const MAX_PRICE_LENGTH = 15
 export const LangCode = {
   id: 'id',
   en: 'en',
+  ar: 'ar',
+  ru: 'ru',
 }
 
 export const deviceTypes = {
-  1: 'Web',
-  2: 'Mobile',
-}
+  1: 'device_type.web',
+  2: 'device_type.mobile',
+} as const
 
 export const genderNames: Record<number, ParseKeys> = {
   1: 'gender.male',

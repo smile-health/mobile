@@ -100,8 +100,10 @@ const StatusHistory = React.memo(
             {item.status_label}
           </Text>
           <Text className='text-xs text-darkGray mt-1'>
-            {convertString(item.created_at, SHORT_DATE_TIME_FORMAT)} by{' '}
-            {item?.created_by?.firstname ?? '-'}
+            {t('label.date_by_name', {
+              date: convertString(item.created_at, SHORT_DATE_TIME_FORMAT),
+              name: item?.created_by?.firstname ?? '-',
+            })}
           </Text>
         </View>
       ))}
@@ -139,10 +141,11 @@ const ItemsHeader = React.memo(
   ({ itemsCount, t }: { itemsCount: number; t: TFunction }) => (
     <View className='flex-row px-4 justify-between items-center mt-2'>
       <Text className={cn(AppStyles.textBold, 'text-base')}>
-        {t('ticket.item', 'Item')}
+        {t('ticket.item')}
       </Text>
       <Text className='text-xs text-gray-500'>
-        {`Total: ${t('label.count_items', { count: itemsCount })}`}
+        {t('label.total')}
+        {t('label.count_items', { count: itemsCount })}
       </Text>
     </View>
   )

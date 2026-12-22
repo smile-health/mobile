@@ -446,7 +446,11 @@
     "entity_name": "Entity Name",
     "date_by_name": "{{date}} by {{name}}",
     "detail": "Detail",
-    "fullname": "Full Name"
+    "fullname": "Full Name",
+    "app_version": "Version {{version}}",
+    "recommended_value": "Recommended: {{qty}}",
+    "date_at_time": "{{date}} at {{time}}",
+    "unknown_date": "Unknown Date"
   },
   "gender": {
     "male": "Male",
@@ -748,7 +752,8 @@
   },
   "notification": {
     "list_title": "Latest Notification",
-    "vaccine_finished": "The vaccination of this patient has finished"
+    "vaccine_finished": "The vaccination of this patient has finished",
+    "channel_name": "App Notifications"
   },
   "stock_taking": {
     "mandatory": "Mandatory",
@@ -1015,7 +1020,8 @@
     "validation_min_temperature": "Minimum temperature must be less than or equal to maximum temperature",
     "validation_max_temperature": "Maximum temperature must be greater than or equal to minimum temperature",
     "validation_production_year": "Production Year must be less than or equal to Budget Year",
-    "validation_budget_year": "Budget Year must be greater than or equal to Production Year"
+    "validation_budget_year": "Budget Year must be greater than or equal to Production Year",
+    "not_found": "Asset not found"
   },
   "ticket": {
     "label_ticket": "Ticket",
@@ -1062,7 +1068,10 @@
     "view_packing_slip_link": "View Packing Slip Link",
     "order_type": "Order Type",
     "total_items": "Total: {{totalItems}} item(s)",
-    "quantity": "Quantity"
+    "quantity": "Quantity",
+    "material_batch_data": "Material Batch Data",
+    "non_batch_material_data": "Non-Batch Material Data",
+    "comment_count": "Comment ({{total}})"
   },
   "success": {
     "ticket_reviewed": "Ticket successfully reviewed",
@@ -1101,5 +1110,9 @@
     "city": "City/District",
     "health_facility": "Health Facility",
     "primary_health_center": "Primary Health Center"
+  },
+  "device_type": {
+    "web": "Web",
+    "mobile": "Mobile"
   }
 }

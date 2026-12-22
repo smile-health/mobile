@@ -1,10 +1,10 @@
 import { Platform } from 'react-native'
+import i18n from '@/i18n'
 import notifee, { AndroidImportance } from '../Notifee'
 
 class NotificationChannelManager {
   private readonly DEFAULT_CHANNEL = {
     id: 'default',
-    name: 'App Notifications',
     importance: AndroidImportance.HIGH,
     sound: 'default',
   }
@@ -12,7 +12,10 @@ class NotificationChannelManager {
   async createChannels(): Promise<void> {
     if (Platform.OS === 'ios') return
 
-    await notifee.createChannel(this.DEFAULT_CHANNEL)
+    await notifee.createChannel({
+      ...this.DEFAULT_CHANNEL,
+      name: i18n.t('notification.channel_name'),
+    })
   }
 
   getChannelId(): string {

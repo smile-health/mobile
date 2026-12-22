@@ -1,6 +1,7 @@
 import { useMemo, useEffect } from 'react'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
 import * as yup from 'yup'
 import { useAppSelector, workspaceState } from '@/services/store'
 import { numberFormat, trimText } from '@/utils/CommonUtils'
@@ -48,6 +49,7 @@ export const useOrderEditItem = (
   showReasonDropdown: boolean = true,
   type: 'edit' | 'confirm' | 'validate' = 'confirm'
 ) => {
+  const { t } = useTranslation()
   const { selectedWorkspace } = useAppSelector(workspaceState)
 
   const isMaterialHierarchy =
@@ -101,7 +103,7 @@ export const useOrderEditItem = (
     recommendedStock > 0 && recommendedStock !== numericQty
 
   const qtyHelperMessage = isQtyDifferentFromRecommended
-    ? `Recommended: ${numberFormat(recommendedStock)}`
+    ? t('label.recommended_value', { qty: numberFormat(recommendedStock) })
     : undefined
 
   const shouldShowReasonDropdown = useMemo(() => {

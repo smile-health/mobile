@@ -7,8 +7,6 @@ import {
   SHORT_DATE_TIME_FORMAT,
 } from './Constants'
 
-dayjs.locale('id')
-
 export function dateToString(date: Date, outputFormat: string): string {
   const day = dayjs(date)
   if (!day.isValid()) {

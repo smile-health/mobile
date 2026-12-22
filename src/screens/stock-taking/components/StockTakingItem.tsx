@@ -18,8 +18,6 @@ interface Props {
   actualQty: number
 }
 
-const CREATED_AT_DATE_FORMAT = 'DD MMM YYYY at HH:mm'
-
 function StockTakingItem({
   batch,
   activityName,
@@ -40,7 +38,10 @@ function StockTakingItem({
         </View>
         <InfoRow
           label={t('label.stock_taking_date')}
-          value={convertString(createdAt, CREATED_AT_DATE_FORMAT)}
+          value={t('label.date_at_time', {
+            date: convertString(createdAt, SHORT_DATE_FORMAT),
+            time: convertString(createdAt, 'HH:mm'),
+          })}
           valueClassName='uppercase'
         />
         {batch?.expired_date && (

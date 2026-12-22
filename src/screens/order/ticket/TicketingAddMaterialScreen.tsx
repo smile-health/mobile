@@ -88,7 +88,7 @@ export default function TicketingAddMaterialScreen({
         className='flex-1'>
         <ScrollView className='p-4 flex-1'>
           <Text className='text-base font-semibold text-primary-dark mb-2'>
-            Material
+            {t('label.material')}
           </Text>
           <TextField
             name='materialName'
@@ -121,7 +121,7 @@ export default function TicketingAddMaterialScreen({
             <BaseForm
               control={control}
               errors={errors}
-              title='Non-Batch Material Data'
+              title={t('ticket.non_batch_material_data')}
               quantityField={{
                 name: 'qty',
                 isMandatory: true,
@@ -143,7 +143,7 @@ export default function TicketingAddMaterialScreen({
           ) : (
             <View className='mt-6'>
               <Text className='text-base font-semibold text-primary-dark mb-2'>
-                Material Batch
+                {t('ticket.material_batch')}
               </Text>
               <FlatList
                 data={currentMaterial?.batches}

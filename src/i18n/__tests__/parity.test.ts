@@ -8,9 +8,10 @@ import {
 import ar from '../locales/ar.json'
 import en from '../locales/en.json'
 import id from '../locales/id.json'
+import ru from '../locales/ru.json'
 
 /** Tambahkan bahasa baru di sini; semua pemeriksaan di bawah ikut berlaku. */
-const LOCALES: Record<string, unknown> = { ar, en }
+const LOCALES: Record<string, unknown> = { ar, en, ru }
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/
 
 const flatten = (
@@ -59,7 +60,10 @@ describe.each(Object.entries(LOCALES))('locale %s', (_lang, dictionary) => {
 
   it('keeps every placeholder well formed and equal to English', () => {
     const different = Object.keys(flat).filter((k) => {
-      const source = enFlat[k] ?? enFlat[k.replace(PLURAL_SUFFIX, '_other')]
+      const source =
+        enFlat[k] ??
+        enFlat[k.replace(PLURAL_SUFFIX, '_other')] ??
+        enFlat[k.replace(PLURAL_SUFFIX, '')]
       return (
         String(placeholders(flat[k])) !== String(placeholders(source)) ||
         /{{|}}/.test(String(flat[k]).replaceAll(/{{[^{}]+}}/g, ''))

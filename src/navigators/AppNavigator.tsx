@@ -630,7 +630,12 @@ const screenList: ListScreenType[] = [
     name: 'TicketingAddNewMaterial',
     component: TicketingAddMaterialScreen,
     options: {
-      header: () => <Toolbar title='Add New Material' withDefaultSubtitle />,
+      header: () => (
+        <Toolbar
+          title={i18n.t('ticket.add_new_material')}
+          withDefaultSubtitle
+        />
+      ),
     },
   },
   {

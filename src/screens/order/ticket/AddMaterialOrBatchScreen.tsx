@@ -174,7 +174,7 @@ export default function AddMaterialOrBatchScreen({
         className='flex-1'>
         <ScrollView className='p-4 flex-1'>
           <Text className='text-base font-semibold text-primary-dark mb-2'>
-            Material Batch Data
+            {t('ticket.material_batch_data')}
           </Text>
 
           {mode === 'batch' && (
