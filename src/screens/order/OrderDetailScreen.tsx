@@ -14,6 +14,7 @@ import LoadingDialog from '@/components/LoadingDialog'
 import { RefreshHomeAction } from '@/components/toolbar/actions/RefreshHomeAction'
 import { useToolbar } from '@/components/toolbar/hooks/useToolbar'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import {
   DetailOrderSection as Section,
   DetailOrderSectionItem as SectionItem,
@@ -49,6 +50,7 @@ interface Props extends AppStackScreenProps<'OrderDetail'> {}
 
 export default function OrderDetailScreen({ route, navigation }: Props) {
   const { t } = useLanguage()
+  const { activityName } = useLocalizedName()
 
   const { id, type } = route.params
 
@@ -191,7 +193,7 @@ export default function OrderDetailScreen({ route, navigation }: Props) {
           {t('label.activity')}
         </Text>
         <Text className={AppStyles.textBoldSmall}>
-          {orderDetailData?.activity?.name}
+          {activityName(orderDetailData?.activity?.name)}
         </Text>
       </View>
       <View className={statusStyle.background}>

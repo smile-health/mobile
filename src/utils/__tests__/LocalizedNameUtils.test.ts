@@ -43,10 +43,11 @@ describe('getLocalizedProgramName', () => {
     expect(getLocalizedProgramName('Program Baru', 'ar')).toBe('Program Baru')
   })
 
-  it('returns the original name for non-ar languages', () => {
+  it('translates to English and keeps the original name for id', () => {
     const program = { key: 'immunization', name: 'Imunisasi' }
     expect(getLocalizedProgramName(program, 'id')).toBe('Imunisasi')
-    expect(getLocalizedProgramName(program, 'en')).toBe('Imunisasi')
+    expect(getLocalizedProgramName(program, 'en')).toBe('Immunization')
+    expect(getLocalizedProgramName('KANKER', 'en-US')).toBe('Cancer')
     expect(getLocalizedProgramName(program)).toBe('Imunisasi')
   })
 
@@ -72,9 +73,11 @@ describe('getLocalizedRoleName', () => {
     )
   })
 
-  it('returns the original label for non-ar languages', () => {
+  it('translates to English and keeps the original label for id', () => {
     expect(getLocalizedRoleName('Manager', 'id')).toBe('Manager')
-    expect(getLocalizedRoleName('Manager', 'en')).toBe('Manager')
+    expect(getLocalizedRoleName('Pengangkut Limbah Lokal', 'en')).toBe(
+      'Local Waste Transporter'
+    )
   })
 
   it('returns an empty string for null input', () => {
@@ -89,7 +92,10 @@ describe('getLocalizedProgramName for prod master programs', () => {
       'الحج'
     )
     expect(
-      getLocalizedProgramName({ key: 'kesling', name: 'KESEHATAN LINGKUNGAN' }, 'ar')
+      getLocalizedProgramName(
+        { key: 'kesling', name: 'KESEHATAN LINGKUNGAN' },
+        'ar'
+      )
     ).toBe('الصحة البيئية')
     expect(getLocalizedProgramName('KANKER', 'ar')).toBe('السرطان')
   })
@@ -104,7 +110,11 @@ describe('getLocalizedActivityName', () => {
     expect(getLocalizedActivityName('Pemeriksaan Air', 'ar')).toBe('فحص المياه')
   })
 
-  it('keeps unknown names and other languages', () => {
+  it('translates activity names to English', () => {
+    expect(getLocalizedActivityName('Rutin', 'en')).toBe('Routine Immunization')
+  })
+
+  it('keeps unknown names and Indonesian', () => {
     expect(getLocalizedActivityName('Aktivitas Baru', 'ar')).toBe(
       'Aktivitas Baru'
     )

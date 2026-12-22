@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import {
   KeyboardAvoidingView,
   Platform,
@@ -46,7 +46,12 @@ export default function CreateTransferStockScreen({ route }: Props) {
     handleSaveTransferStock,
     handleRefreshActivities,
   } = useTransferStockForm(materials, material)
-  const { programName } = useLocalizedName()
+  const { programName, activityName } = useLocalizedName()
+  const activityOptions = useMemo(
+    () =>
+      activities?.map((item) => ({ ...item, label: activityName(item.label) })),
+    [activities, activityName]
+  )
 
   const [selectedStock, setSelectedStock] = useState<number | null>(null)
 
@@ -135,7 +140,7 @@ export default function CreateTransferStockScreen({ route }: Props) {
               value={destination_activity_id}
               name='destination_activity_id'
               className='flex-none'
-              data={activities}
+              data={activityOptions}
               title={t('transfer_stock.select_destination_activity')}
               label={t('transfer_stock.destination_activity')}
               placeholder={t('transfer_stock.destination_activity')}

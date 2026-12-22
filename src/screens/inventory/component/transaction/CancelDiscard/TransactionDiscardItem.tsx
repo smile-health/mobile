@@ -4,6 +4,7 @@ import ActivityLabel from '@/components/ActivityLabel'
 import { CheckBox } from '@/components/buttons/CheckBox'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import {
   TransactionDiscard,
   TransactionStockBatch,
@@ -39,6 +40,7 @@ function TransactionDiscardItem({
   } = item
   const { user } = useAppSelector(authState)
   const { t } = useLanguage()
+  const { activityName } = useLocalizedName()
 
   const handlePressItem = () => onPress(item)
 
@@ -62,7 +64,10 @@ function TransactionDiscardItem({
       />
       <View className='mt-1 mb-2 py-1 border-y border-quillGrey gap-y-1'>
         <InfoRow label={t('label.from')} value={user?.entity.name ?? ''} />
-        <InfoRow label={t('label.activity')} value={activity?.name ?? ''} />
+        <InfoRow
+          label={t('label.activity')}
+          value={activityName(activity?.name)}
+        />
         <InfoRow label={t('label.reason')} value={transaction_reason.title} />
       </View>
       <View className='mt-1 mb-2 pb-1 border-b border-quillGrey gap-y-1'>

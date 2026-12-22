@@ -7,11 +7,11 @@ import { SearchToolbarAction } from '@/components/toolbar/actions/SearchToolbarA
 import { useSearchBar } from '@/components/toolbar/hooks/useSearchBar'
 import { useOrderNotif } from '@/hooks/useOrderNotif'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useActivityOptions } from '@/screens/shared/hooks/useActivityOptions'
 import {
   useGetOrderListQuery,
   useGetOrderStatusCountQuery,
 } from '@/services/apis'
-import { getActivityOption } from '@/services/features'
 import { setOrderFilter } from '@/services/features/order.slice'
 import { cvaState, useAppDispatch, useAppSelector } from '@/services/store'
 import { ORDER_STATUS, orderStatusNames } from '@/utils/Constants'
@@ -52,7 +52,7 @@ const createOrderStatuses = (t: any) => [
 
 export default function OrderListScreen() {
   const { cva } = useAppSelector(cvaState)
-  const activityList = useAppSelector(getActivityOption)
+  const activityList = useActivityOptions()
   const {
     orderNotif,
     isLoading: isOrderNotifLoading,

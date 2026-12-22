@@ -3,8 +3,9 @@ import {
   SelfDisposalListFilter,
   SelfDisposalListRecord,
 } from '@/models/disposal/SelfDisposalList'
+import { useActivityOptions } from '@/screens/shared/hooks/useActivityOptions'
 import { useGetSelfDisposalListInfiniteQuery } from '@/services/apis'
-import { getActivityOption, getMaterialOption } from '@/services/features'
+import { getMaterialOption } from '@/services/features'
 import { useAppSelector, workspaceState } from '@/services/store'
 import { LONG_DATE_FORMAT, MATERIAL_LEVEL_TYPE } from '@/utils/Constants'
 import { convertString } from '@/utils/DateFormatUtils'
@@ -14,7 +15,7 @@ export default function useSelfDisposalList() {
   const [filter, setFilter] = useState<SelfDisposalListFilter>({})
 
   const { selectedWorkspace } = useAppSelector(workspaceState)
-  const activityList = useAppSelector(getActivityOption)
+  const activityList = useActivityOptions()
   const materialList = useAppSelector((state) =>
     getMaterialOption(state, MATERIAL_LEVEL_TYPE.KFA_93)
   )

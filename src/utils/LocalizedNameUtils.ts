@@ -2,12 +2,13 @@
  * Nama program dan nama role berasal dari data backend (kolom `workspaces.name`
  * dan `roles.name`), bukan teks UI, jadi tidak ikut kamus i18next
  * (`src/i18n/locales/*.json` disinkron dari Tolgee dan akan tertimpa). Untuk
- * bahasa yang belum didukung backend (saat ini `ar`) nama diterjemahkan di
+ * bahasa selain Indonesia (saat ini `ar` dan `en`) nama diterjemahkan di
  * klien. Pencarian memakai `key` program dulu, lalu label yang dinormalisasi.
  * Kalau tidak ada terjemahan, nama asli dikembalikan apa adanya.
  *
- * Disalin dari `packages/ui/src/utils/localized-name.ts` di repo
- * smile-health/platform; jaga kamusnya tetap sama.
+ * Disalin dari `packages/ui/src/utils/localized-name.ts` dan
+ * `localized-name.en.ts` di repo smile-health/platform; jaga kamusnya tetap
+ * sama. Setiap bahasa wajib punya key yang sama (dijaga oleh test).
  *
  * Hanya untuk tampilan. Jangan dipakai pada nilai form, payload API, ID, atau
  * kunci pencarian.
@@ -18,7 +19,7 @@ type NameDictionary = {
   byLabel: Record<string, string>
 }
 
-const PROGRAM_NAMES: Record<string, NameDictionary> = {
+export const PROGRAM_NAMES: Record<string, NameDictionary> = {
   ar: {
     byKey: {
       waste_management: 'إدارة النفايات',
@@ -55,6 +56,8 @@ const PROGRAM_NAMES: Record<string, NameDictionary> = {
       hiv: 'فيروس نقص المناعة البشرية',
       essential_medichines: 'الأدوية الأساسية',
       essential_medicines: 'الأدوية الأساسية',
+      obat_essensial: 'الأدوية الأساسية',
+      obat_esensial: 'الأدوية الأساسية',
       logistic: 'الأدوية الأساسية',
       global: 'عام',
       dengue: 'حمى الضنك',
@@ -74,9 +77,66 @@ const PROGRAM_NAMES: Record<string, NameDictionary> = {
       rabies: 'داء الكلب',
     },
   },
+  en: {
+    byKey: {
+      waste_management: 'Waste Management',
+      immunization_beneficiaries: 'Immunization for Beneficiaries',
+      immunization: 'Immunization',
+      malaria: 'Malaria',
+      tb: 'TB',
+      hiv: 'HIV',
+      logistic: 'Essential Medicines',
+      dengue: 'Dengue',
+      dengue_beneficiaries: 'Dengue for Beneficiaries',
+      'bmhp-skrining': 'Free Health Screening (PKG)',
+      cancer: 'Cancer',
+      hepatitis: 'Viral Hepatitis',
+      keswa: 'Mental Health',
+      frambusia: 'Yaws',
+      filariasis: 'Lymphatic Filariasis',
+      diare: 'Diarrhoeal Diseases',
+      kusta: 'Leprosy',
+      kesga: 'Family Health',
+      kesling: 'Environmental Health',
+      Haji: 'Hajj',
+      Antivenom: 'Antivenom',
+      rabies: 'Rabies',
+    },
+    byLabel: {
+      waste_management: 'Waste Management',
+      immunization: 'Immunization for Beneficiaries',
+      imunisasi: 'Immunization',
+      malaria: 'Malaria',
+      tb: 'TB',
+      tuberculosis: 'Tuberculosis',
+      tuberkulosis: 'Tuberculosis',
+      hiv: 'HIV',
+      essential_medichines: 'Essential Medicines',
+      essential_medicines: 'Essential Medicines',
+      obat_essensial: 'Essential Medicines',
+      obat_esensial: 'Essential Medicines',
+      logistic: 'Essential Medicines',
+      global: 'Global',
+      dengue: 'Dengue',
+      pkg: 'Free Health Screening (PKG)',
+      kanker: 'Cancer',
+      cancer: 'Cancer',
+      hepatitis: 'Viral Hepatitis',
+      kesehatan_jiwa: 'Mental Health',
+      frambusia: 'Yaws',
+      filariasis: 'Lymphatic Filariasis',
+      diare: 'Diarrhoeal Diseases',
+      kusta: 'Leprosy',
+      kesehatan_keluarga: 'Family Health',
+      kesehatan_lingkungan: 'Environmental Health',
+      haji: 'Hajj',
+      antivenom: 'Antivenom',
+      rabies: 'Rabies',
+    },
+  },
 }
 
-const ROLE_NAMES: Record<string, NameDictionary> = {
+export const ROLE_NAMES: Record<string, NameDictionary> = {
   ar: {
     byLabel: {
       super_admin: 'المسؤول العام',
@@ -110,6 +170,41 @@ const ROLE_NAMES: Record<string, NameDictionary> = {
       operator_local_transporter: 'ناقل النفايات المحلي',
       operator_bank_sampah: 'مشغّل بنك النفايات',
       operator_waste_bank: 'مشغّل بنك النفايات',
+    },
+  },
+  en: {
+    byLabel: {
+      super_admin: 'Super Admin',
+      superadmin: 'Super Admin',
+      admin: 'Admin',
+      manager: 'Manager',
+      operator: 'Operator',
+      third_party: 'Third Party',
+      vendor_iot: 'IoT Vendor',
+      manufaktur: 'Manufacturer',
+      manufacture: 'Manufacturer',
+      manufacturer: 'Manufacturer',
+      operator_covid: 'COVID Operator',
+      distributor_covid: 'COVID Distributor',
+      manager_covid: 'COVID Manager',
+      contact_center: 'Contact Center',
+      admin_so: 'Stock Taking Admin',
+      // Role WMS (waste management)
+      sanitarian: 'Sanitarian',
+      operator_pengangkut: 'Transport Operator',
+      operator_transporter: 'Transport Operator',
+      operator_pengolah: 'Treatment Operator',
+      operator_treatment: 'Treatment Operator',
+      operator_penimbus: 'Landfill Operator',
+      operator_landfill: 'Landfill Operator',
+      operator_pemanfaat: 'Recycling Operator',
+      operator_recycler: 'Recycling Operator',
+      operator_pengangkut_khusus: 'Specialized Transport Operator',
+      operator_specialized_transport: 'Specialized Transport Operator',
+      pengangkut_limbah_lokal: 'Local Waste Transporter',
+      operator_local_transporter: 'Local Waste Transporter',
+      operator_bank_sampah: 'Waste Bank Operator',
+      operator_waste_bank: 'Waste Bank Operator',
     },
   },
 }
@@ -155,7 +250,7 @@ export function getLocalizedRoleName(
  * label saja karena `code` tidak unik (mis. `ori` dipakai "ORI" dan
  * "ORI/Crash Program").
  */
-const ACTIVITY_NAMES: Record<string, Record<string, string>> = {
+export const ACTIVITY_NAMES: Record<string, Record<string, string>> = {
   ar: {
     malaria_rutin: 'الملاريا - روتيني',
     malaria_mbs: 'الملاريا - الفحص الجماعي والعلاج (MBS)',
@@ -167,10 +262,12 @@ const ACTIVITY_NAMES: Record<string, Record<string, string>> = {
     tb_tpt: 'السل - العلاج الوقائي (TPT)',
     tb_non_oat: 'السل - غير الأدوية المضادة للسل',
     rutin: 'روتيني',
+    routine: 'روتيني',
     bias: 'التحصين المدرسي (BIAS)',
     ori: 'الاستجابة لتفشي المرض (ORI)',
     ori_crash_program: 'الاستجابة لتفشي المرض / برنامج مكثف',
     kampanye: 'حملة',
+    campaign: 'حملة',
     covid_19: 'كوفيد-19',
     bian: 'شهر التحصين الوطني (BIAN)',
     lanjutan_khusus: 'المتابعة والخاص',
@@ -195,6 +292,48 @@ const ACTIVITY_NAMES: Record<string, Record<string, string>> = {
     pemeriksaan_udara: 'فحص الهواء',
     pencegahan_prep: 'الوقاية - العلاج الوقائي قبل التعرض (PrEP)',
     pengendalian_vektor: 'مكافحة نواقل الأمراض',
+  },
+  en: {
+    malaria_rutin: 'Malaria - Routine',
+    malaria_mbs: 'Malaria - Mass Blood Survey (MBS)',
+    tb_program: 'TB - Program',
+    hiv_program: 'HIV - Program',
+    obat_pkd: 'Medicines - Primary Health Care (PKD)',
+    tb_so: 'Drug-Susceptible TB (SO)',
+    tb_ro: 'Drug-Resistant TB (RO)',
+    tb_tpt: 'TB Preventive Treatment (TPT)',
+    tb_non_oat: 'TB - Supplies Other Than Anti-TB Medicines',
+    rutin: 'Routine Immunization',
+    routine: 'Routine Immunization',
+    bias: 'School Immunization Month (BIAS)',
+    ori: 'Outbreak Response Immunization (ORI)',
+    ori_crash_program: 'Outbreak Response Immunization / Crash Program (ORI)',
+    kampanye: 'Immunization Campaign',
+    campaign: 'Immunization Campaign',
+    covid_19: 'COVID-19',
+    bian: 'National Child Immunization Month (BIAN)',
+    lanjutan_khusus: 'Booster and Special Immunization',
+    rabies: 'Rabies',
+    pd3i: 'Vaccine-Preventable Diseases (PD3I)',
+    dengue: 'Dengue',
+    antivenom_program: 'Antivenom - Program',
+    bmhp_skrining: 'Medical Consumables - Screening',
+    diare_program: 'Diarrhoeal Diseases - Program',
+    filariasis_program: 'Lymphatic Filariasis - Program',
+    frambusia_program: 'Yaws - Program',
+    gizi_program: 'Nutrition - Program',
+    haji_program: 'Hajj Health - Program',
+    hepatitis_program: 'Viral Hepatitis - Program',
+    kanker_program: 'Cancer - Program',
+    kia_program: 'Maternal and Child Health - Program',
+    keswa_program: 'Mental Health - Program',
+    kusta_program: 'Leprosy - Program',
+    kesehatan_lingkungan: 'Environmental Health',
+    pemeriksaan_air: 'Water Testing',
+    pemeriksaan_pangan: 'Food Testing',
+    pemeriksaan_udara: 'Air Testing',
+    pencegahan_prep: 'Prevention - Pre-Exposure Prophylaxis (PrEP)',
+    pengendalian_vektor: 'Vector Control',
   },
 }
 

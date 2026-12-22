@@ -302,7 +302,7 @@
     "stock_quantity": "Stock quantity",
     "transaction": "Transaction",
     "time": "Time",
-    "added_on": "Adden on",
+    "added_on": "Added on",
     "order_qty": "Order qty",
     "validate_qty": "Validate qty",
     "order_quantity": "Order quantity",
@@ -413,7 +413,7 @@
     "all_activity": "All Activity",
     "all_transaction_type": "All Transaction Type",
     "review_allocation": "Review Allocation",
-    "vial_qty": "{{openVial}} (open vial) {{closeVial}} (closeVial)",
+    "vial_qty": "{{openVial}} (open vial) {{closeVial}} (close vial)",
     "view_stock_customer": "View Customer Stock",
     "last_updated_stock_on": "Last updated stock on",
     "recommended_qty": "Recommended Qty",
@@ -658,7 +658,7 @@
     "review_transaction": "Review Transaction",
     "list_transaction": "List Transaction",
     "spending_entry": "Spending from {{value}} has been recorded",
-    "add_entry": "Transaction {{value} has been entered",
+    "add_entry": "Transaction {{value}} has been entered",
     "enter_consumption_quantity": "Enter Distribution Last Mile Quantity",
     "transaction_label": {
       "add_stock": "Add Stock qty {{qty}} has been entered",
@@ -743,7 +743,8 @@
       "on_range": "On Range: Available stock is between Min and Max",
       "over": "Over: Available stock is above Max"
     },
-    "material_info": "Material Info"
+    "material_info": "Material Info",
+    "material_info_detail": "The Stock Quantity of Active Ingredients to be Discarded is the accumulation from all of its Trademark Materials."
   },
   "notification": {
     "list_title": "Latest Notification",
@@ -773,7 +774,8 @@
     "date": "Reconciliation Date",
     "validation": {
       "no_duplicate_reason_action": "Reason and action cannot be duplicate",
-      "action_reason_required": "Reason and action cannot be empty"
+      "action_reason_required": "Reason and action cannot be empty",
+      "reason_action_required": "Reason and action cannot be empty"
     }
   },
   "transfer_stock": {
@@ -1093,5 +1095,11 @@
     },
     "smile_help_desk": "SMILE Help Desk",
     "scan_barcode_message": "Scan this Barcode to connect Helpdesk contact"
+  },
+  "entity_type": {
+    "province": "Province",
+    "city": "City/District",
+    "health_facility": "Health Facility",
+    "primary_health_center": "Primary Health Center"
   }
 }

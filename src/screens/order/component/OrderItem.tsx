@@ -2,6 +2,7 @@ import React, { memo, useMemo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Icons } from '@/assets/icons'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { OrderResponse } from '@/models'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -27,6 +28,7 @@ export const OrderItem = memo(function OrderItem({
   onPress,
 }: OrderItemProps) {
   const { t } = useLanguage()
+  const { activityName } = useLocalizedName()
 
   const orderStatusDateKey: Record<number, keyof OrderResponse> = {
     1: 'created_at',
@@ -81,7 +83,7 @@ export const OrderItem = memo(function OrderItem({
         </View>
         <Text className={AppStyles.textBold}>{entity}</Text>
         <Text className={AppStyles.textMediumSmall}>
-          {t('label.activity')}: {item.activity?.name || '-'}
+          {t('label.activity')}: {activityName(item.activity?.name) || '-'}
         </Text>
         <View className={AppStyles.rowCenterAlign}>
           <Text className={cn(AppStyles.textRegularSmall, 'text-mediumGray ')}>
