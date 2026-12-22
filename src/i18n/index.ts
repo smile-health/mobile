@@ -4,10 +4,12 @@ import ChainedBackend from 'i18next-chained-backend'
 import Backend from 'i18next-http-backend'
 import resourceTobackend from 'i18next-resources-to-backend'
 import { initReactI18next } from 'react-i18next'
+import { setDayjsLocale } from './dayjsLocale'
 import { resolveAppLanguage } from './language'
 import LangAr from './locales/ar.json'
 import LangEn from './locales/en.json'
 import LangId from './locales/id.json'
+import LangRu from './locales/ru.json'
 
 export type TxCode = keyof typeof resources
 
@@ -15,7 +17,11 @@ export const resources = {
   id: { translation: LangId },
   en: { translation: LangEn },
   ar: { translation: LangAr },
+  ru: { translation: LangRu },
 }
+
+// Runs for the initial language too: init() emits `languageChanged`.
+i18n.on('languageChanged', setDayjsLocale)
 
 i18n
   .use(ChainedBackend)

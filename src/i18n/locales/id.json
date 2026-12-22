@@ -452,7 +452,11 @@
     "entity_name": "Nama Entitas",
     "date_by_name": "{{date}} oleh {{name}}",
     "detail": "Detail",
-    "fullname": "Nama Lengkap"
+    "fullname": "Nama Lengkap",
+    "app_version": "Versi {{version}}",
+    "recommended_value": "Rekomendasi: {{qty}}",
+    "date_at_time": "{{date}} pukul {{time}}",
+    "unknown_date": "Tanggal Tidak Diketahui"
   },
   "gender": {
     "male": "Laki-laki",
@@ -773,7 +777,8 @@
   },
   "notification": {
     "list_title": "Notifikasi Terbaru",
-    "vaccine_finished": "Vaksinasi pasien ini telah selesai"
+    "vaccine_finished": "Vaksinasi pasien ini telah selesai",
+    "channel_name": "Notifikasi Aplikasi"
   },
   "stock_taking": {
     "mandatory": "Wajib SO",
@@ -1025,7 +1030,8 @@
     "validation_min_temperature": "Minimum temperatur harus lebih kecil atau sama dengan maksimum temperatur",
     "validation_max_temperature": "Maksimum temperatur harus lebih besar atau sama dengan minimum temperatur",
     "validation_production_year": "Tahun Produksi harus lebih kecil atau sama dengan Tahun Anggaran.",
-    "validation_budget_year": "Tahun Anggaran harus lebih besar atau sama dengan Tahun Produksi."
+    "validation_budget_year": "Tahun Anggaran harus lebih besar atau sama dengan Tahun Produksi.",
+    "not_found": "Aset tidak ditemukan"
   },
   "ticket": {
     "label_ticket": "Laporan Kejadian",
@@ -1072,7 +1078,10 @@
     "view_packing_slip_link": "Lihat Link Packing Slip",
     "total_items": "Total: {{totalItems}} item(s)",
     "quantity": "Kuantitas",
-    "order_type": "Tipe Pesanan"
+    "order_type": "Tipe Pesanan",
+    "material_batch_data": "Data Batch Material",
+    "non_batch_material_data": "Data Material Non-Batch",
+    "comment_count": "Komentar ({{total}})"
   },
   "success": {
     "ticket_reviewed": "Laporan Kejadian berhasil ditinjau",
@@ -1139,5 +1148,9 @@
     "city": "Kota",
     "health_facility": "Faskes",
     "primary_health_center": "PKC"
+  },
+  "device_type": {
+    "web": "Web",
+    "mobile": "Mobile"
   }
 }

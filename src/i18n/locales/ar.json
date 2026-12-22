@@ -446,7 +446,11 @@
     "entity_name": "اسم الكيان",
     "date_by_name": "{{date}} بواسطة {{name}}",
     "detail": "التفاصيل",
-    "fullname": "الاسم الكامل"
+    "fullname": "الاسم الكامل",
+    "app_version": "الإصدار {{version}}",
+    "recommended_value": "الموصى به: {{qty}}",
+    "date_at_time": "{{date}} في {{time}}",
+    "unknown_date": "تاريخ غير معروف"
   },
   "gender": {
     "male": "ذكر",
@@ -748,7 +752,8 @@
   },
   "notification": {
     "list_title": "أحدث إشعار",
-    "vaccine_finished": "اكتمل تطعيم هذا المريض"
+    "vaccine_finished": "اكتمل تطعيم هذا المريض",
+    "channel_name": "إشعارات التطبيق"
   },
   "stock_taking": {
     "mandatory": "إلزامي",
@@ -1015,7 +1020,8 @@
     "validation_min_temperature": "يجب أن تكون درجة الحرارة الدنيا أقل من أو تساوي درجة الحرارة القصوى",
     "validation_max_temperature": "يجب أن تكون درجة الحرارة القصوى أكبر من أو تساوي درجة الحرارة الدنيا",
     "validation_production_year": "يجب أن تكون سنة الإنتاج أقل من أو تساوي سنة الميزانية",
-    "validation_budget_year": "يجب أن تكون سنة الميزانية أكبر من أو تساوي سنة الإنتاج"
+    "validation_budget_year": "يجب أن تكون سنة الميزانية أكبر من أو تساوي سنة الإنتاج",
+    "not_found": "لم يتم العثور على الأصل"
   },
   "ticket": {
     "label_ticket": "تذكرة",
@@ -1062,7 +1068,10 @@
     "view_packing_slip_link": "عرض رابط قائمة التعبئة",
     "order_type": "نوع الطلب",
     "total_items": "الإجمالي: {{totalItems}} عنصر",
-    "quantity": "الكمية"
+    "quantity": "الكمية",
+    "material_batch_data": "بيانات دفعة المادة",
+    "non_batch_material_data": "بيانات المادة بدون دفعة",
+    "comment_count": "التعليقات ({{total}})"
   },
   "success": {
     "ticket_reviewed": "تمت مراجعة التذكرة بنجاح",
@@ -1101,5 +1110,9 @@
     "city": "المدينة/المنطقة",
     "health_facility": "المرفق الصحي",
     "primary_health_center": "مركز الرعاية الصحية الأولية"
+  },
+  "device_type": {
+    "web": "الويب",
+    "mobile": "الهاتف المحمول"
   }
 }

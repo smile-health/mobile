@@ -108,7 +108,7 @@ export default function AssetInventoryDetailScreen({
   if (isError || !assetDetail) {
     return (
       <SafeAreaView className='flex-1 bg-white justify-center items-center'>
-        <Text>Asset not found</Text>
+        <Text>{t('asset.not_found')}</Text>
       </SafeAreaView>
     )
   }

@@ -1,6 +1,6 @@
 import * as Localization from 'expo-localization'
 
-export const SUPPORTED_LANGUAGES = ['id', 'en', 'ar'] as const
+export const SUPPORTED_LANGUAGES = ['id', 'en', 'ar', 'ru'] as const
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]
 
 export const DEFAULT_LANGUAGE: SupportedLanguage = 'en'

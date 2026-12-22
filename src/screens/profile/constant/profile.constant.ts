@@ -97,7 +97,9 @@ export const getDetailSection = (
         },
         {
           label: t('label.last_device_access'),
-          value: deviceTypes[last_device],
+          value: deviceTypes[last_device]
+            ? t(deviceTypes[last_device])
+            : undefined,
           id: 'detail-last-device-access',
         },
       ],

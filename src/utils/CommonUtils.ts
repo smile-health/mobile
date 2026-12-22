@@ -17,8 +17,6 @@ import {
   WORKING_STATUS,
 } from './Constants'
 
-dayjs.locale('id')
-
 export const isAndroid = Platform.OS === 'android'
 
 export const isIOS = Platform.OS === 'ios'

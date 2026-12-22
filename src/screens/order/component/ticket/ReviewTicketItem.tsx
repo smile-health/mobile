@@ -52,13 +52,13 @@ const ReviewTicketItem: React.FC<ReviewTicketItemProps> = ({
             AppStyles.textRegularSmall,
             'mt-[-8] mb-2 text-mediumGray'
           )}>
-          {t('ticket.new_material_label') || '(New Material)'}
+          {t('ticket.new_material_label')}
         </Text>
       )}
 
       <View className='flex-row justify-between mb-2 border-b border-gray-200 pb-2'>
         <Text className={cn(AppStyles.textRegularSmall, 'text-mediumGray')}>
-          {'Qty'}
+          {t('label.qty')}
         </Text>
         <Text className={cn(AppStyles.textRegularSmall, 'text-darkGray')}>
           {getFormattedQuantity(item)}

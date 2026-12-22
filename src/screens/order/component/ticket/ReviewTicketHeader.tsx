@@ -53,7 +53,7 @@ const ReviewTicketHeader: React.FC<ReviewTicketHeaderProps> = ({
       </View>
       <View className='bg-lightBlueGray w-full h-2' />
       <View className={cn(AppStyles.rowBetween, 'mx-4 mt-4 mb-1')}>
-        <Text className={AppStyles.textBold}>Item</Text>
+        <Text className={AppStyles.textBold}>{t('ticket.item')}</Text>
         <Text className={cn(AppStyles.textBoldSmall, 'text-mediumGray')}>
           {t('ticket.total_items', {
             totalItems: ticketMaterials.length.toString(),

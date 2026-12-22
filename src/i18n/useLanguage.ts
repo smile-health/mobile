@@ -15,6 +15,7 @@ export const languageOptions: LanguageOption[] = [
   { code: 'id', name: 'Indonesia' },
   { code: 'en', name: 'English' },
   { code: 'ar', name: 'العربية' },
+  { code: 'ru', name: 'Русский' },
 ]
 
 export const useLanguage = () => {

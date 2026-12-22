@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   SelfDisposalListFilter,
   SelfDisposalListRecord,
@@ -11,6 +12,7 @@ import { LONG_DATE_FORMAT, MATERIAL_LEVEL_TYPE } from '@/utils/Constants'
 import { convertString } from '@/utils/DateFormatUtils'
 
 export default function useSelfDisposalList() {
+  const { t } = useTranslation()
   const [isOpenFilter, setIsOpenFilter] = useState(false)
   const [filter, setFilter] = useState<SelfDisposalListFilter>({})
 
@@ -65,7 +67,7 @@ export default function useSelfDisposalList() {
       // As a fallback, no grouping if created_at missing
       const dayOnly = item.created_at
         ? convertString(item.created_at, LONG_DATE_FORMAT)
-        : 'Unknown Date'
+        : t('label.unknown_date')
       if (!grouped[dayOnly]) grouped[dayOnly] = []
       grouped[dayOnly].push(item)
     }
@@ -80,7 +82,7 @@ export default function useSelfDisposalList() {
       title: key,
       data: grouped[key],
     }))
-  }, [data])
+  }, [data, t])
 
   // Handler functions
   const handleRefreshList = useCallback(() => {

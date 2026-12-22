@@ -1,6 +1,6 @@
 import type { CountryCode } from 'libphonenumber-js'
 import { getCountries, getCountryCallingCode } from 'libphonenumber-js'
-import { countryNames } from './countryNames'
+import { getCountryName } from './countryNames'
 
 export interface Country {
   code: CountryCode
@@ -20,7 +20,7 @@ export function getCountryList(): Country[] {
   return getCountries()
     .map((countryCode) => ({
       code: countryCode,
-      name: countryNames[countryCode],
+      name: getCountryName(countryCode),
       dialCode: getCountryCallingCode(countryCode),
       emoji: getFlagEmoji(countryCode),
     }))

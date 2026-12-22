@@ -1,4 +1,6 @@
 import type { CountryCode } from 'libphonenumber-js'
+import i18n from '@/i18n'
+import { localizedCountryNames } from './localizedCountryNames'
 
 export const countryNames: Record<CountryCode, string> = {
   AC: 'Ascension Island',
@@ -247,3 +249,6 @@ export const countryNames: Record<CountryCode, string> = {
   ZM: 'Zambia',
   ZW: 'Zimbabwe',
 }
+
+export const getCountryName = (code: CountryCode): string =>
+  localizedCountryNames[i18n.language]?.[code] ?? countryNames[code]
