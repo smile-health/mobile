@@ -6,6 +6,7 @@ import { Icons } from '@/assets/icons'
 import { Button } from '@/components/buttons'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import {
   BudgetSourceData,
   CreateTransactionForm,
@@ -34,6 +35,7 @@ function BudgetSourceInfo(props: Readonly<BudgetSourceInfoProps>) {
 
   const navigation = useNavigation()
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   const handleAddBudgetInfo = () => {
     navigation.navigate('AddBudgetInfo', {
@@ -87,7 +89,7 @@ function BudgetSourceInfo(props: Readonly<BudgetSourceInfoProps>) {
       />
       <InfoRow
         label={t('label.budget_source')}
-        value={budget_source?.label ?? '-'}
+        value={masterName(budget_source?.label) || '-'}
         valueClassName='font-mainBold'
       />
       <InfoRow

@@ -2,6 +2,7 @@ import React, { useCallback } from 'react'
 import { View, Text } from 'react-native'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import AppStyles from '@/theme/AppStyles'
 import { numberFormat } from '@/utils/CommonUtils'
 import ActionReasonItem from './ActionReasonItem'
@@ -19,6 +20,8 @@ function ReviewReconciliationTypeItem({ item }: Readonly<Props>) {
     recorded_qty,
     action_reasons = [],
   } = item
+  const { masterName } = useLocalizedName()
+  const categoryName = masterName(categoryLabel)
 
   const renderActionReasons = useCallback((item) => {
     return (
@@ -32,9 +35,9 @@ function ReviewReconciliationTypeItem({ item }: Readonly<Props>) {
 
   return (
     <View className='border border-quillGrey px-4 py-3 gap-y-2 rounded-sm mb-2'>
-      <Text className={AppStyles.textBold}>{categoryLabel}</Text>
+      <Text className={AppStyles.textBold}>{categoryName}</Text>
       <InfoRow
-        label={t('reconciliation.real_input', { type: categoryLabel })}
+        label={t('reconciliation.real_input', { type: categoryName })}
         value={numberFormat(actual_qty)}
       />
       <InfoRow label={t('common.smile')} value={numberFormat(recorded_qty)} />

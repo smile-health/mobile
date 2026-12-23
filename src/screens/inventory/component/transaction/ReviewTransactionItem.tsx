@@ -8,6 +8,7 @@ import { Button } from '@/components/buttons'
 import Dropdown from '@/components/dropdown/Dropdown'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import {
   ReviewTransaction,
   ReviewTransactionStock,
@@ -38,6 +39,7 @@ function ReviewTransactionItem({
   onDelete,
   onPressDetailPatient,
 }: Readonly<ReviewTransactionItemProps>) {
+  const { masterName } = useLocalizedName()
   const { materialName, transactionName, activityName, stocks } = item
   const { user } = useAppSelector(authState)
   const transactionReasons = useAppSelector((state) =>
@@ -71,7 +73,7 @@ function ReviewTransactionItem({
       <View className='flex-row items-center mb-2 gap-x-2'>
         <Icons.IcFlag height={16} width={16} />
         <Text className={cn(AppStyles.labelRegular, 'text-scienceBlue flex-1')}>
-          {transactionName}
+          {masterName(transactionName)}
         </Text>
         <Text className={AppStyles.labelRegular}>
           {convertString(stocks[0].created_at, TIME_FORMAT)}
@@ -132,6 +134,7 @@ const DiscardInfo = ({
   discardedQtyString,
   transactionReason,
 }) => {
+  const { masterName } = useLocalizedName()
   const { t } = useLanguage()
   if (!isAnyDiscard) return null
   return (
@@ -142,7 +145,7 @@ const DiscardInfo = ({
       />
       <InfoRow
         label={t('label.discard_reason')}
-        value={transactionReason?.label ?? ''}
+        value={masterName(transactionReason?.label)}
       />
     </React.Fragment>
   )
@@ -160,11 +163,15 @@ const AccumulatedInfo = ({ accumulatedQty, transactionTypeId }) => {
 }
 
 const BudgetSourceInfo = ({ budgetSource, year, price, changeQty }) => {
+  const { masterName } = useLocalizedName()
   const { t } = useLanguage()
   if (!budgetSource && !year && !price) return null
   return (
     <View className=' border-b border-quillGrey pb-1'>
-      <InfoRow label={t('label.budget_source')} value={budgetSource.label} />
+      <InfoRow
+        label={t('label.budget_source')}
+        value={masterName(budgetSource.label)}
+      />
       <InfoRow label={t('label.budget_year')} value={year ?? '-'} />
       <InfoRow
         label={t('label.price')}
@@ -186,6 +193,7 @@ const ReviewTransactionStockItem = React.memo(
     onDelete,
     onPressDetailPatient,
   }: ReviewTransactionStockItemProps) => {
+    const { masterName } = useLocalizedName()
     const {
       stock_id,
       change_qty,
@@ -304,7 +312,7 @@ const ReviewTransactionStockItem = React.memo(
             value={
               transaction_reason.is_other
                 ? other_reason
-                : transaction_reason.label
+                : masterName(transaction_reason.label)
             }
             valueClassName='font-mainMedium'
           />

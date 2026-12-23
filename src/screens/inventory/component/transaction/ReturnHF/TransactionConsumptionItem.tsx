@@ -107,7 +107,7 @@ function TransactionConsumptionItem({
               {t('label.patient_identity')}
             </Text>
             <PatientItem
-              identityType={identityTypeNames[patient?.identity_type]}
+              identityType={t(identityTypeNames[patient?.identity_type])}
               patientID={patient?.identity_number ?? ''}
               phoneNumber={patient?.phone_number ?? ''}
             />

@@ -5,6 +5,7 @@ import { Icons } from '@/assets/icons'
 import { Button } from '@/components/buttons'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import AppStyles from '@/theme/AppStyles'
 import colors from '@/theme/colors'
 import { getTestID, numberFormat } from '@/utils/CommonUtils'
@@ -27,6 +28,8 @@ function ReconciliationFormItem({ index }: Readonly<Props>) {
     recorded_qty,
     action_reasons,
   } = item
+  const { masterName } = useLocalizedName()
+  const categoryName = masterName(categoryLabel)
 
   const shouldShowButton = actual_qty === null || actual_qty === undefined
 
@@ -46,14 +49,14 @@ function ReconciliationFormItem({ index }: Readonly<Props>) {
 
   return (
     <View className='gap-y-2 bg-white mx-4 p-3 mb-2 rounded-sm border border-quillGrey'>
-      <Text className={AppStyles.textRegular}>{categoryLabel}</Text>
+      <Text className={AppStyles.textRegular}>{categoryName}</Text>
       <InfoRow label={t('common.smile')} value={numberFormat(recorded_qty)} />
       {shouldShowButton ? (
         <Button
           preset='outlined-primary'
           containerClassName='flex-1 gap-x-2'
           textClassName='text-center capitalize'
-          text={t('button.enter_real_type', { type: categoryLabel })}
+          text={t('button.enter_real_type', { type: categoryName })}
           onPress={handleEnterRealValue}
           {...getTestID('btn-add-enter-real-value')}
         />
@@ -72,7 +75,7 @@ function ReconciliationFormItem({ index }: Readonly<Props>) {
             />
           </View>
           <InfoRow
-            label={t('reconciliation.real_input', { type: categoryLabel })}
+            label={t('reconciliation.real_input', { type: categoryName })}
             value={numberFormat(actual_qty)}
           />
           {!!action_reasons?.length && (

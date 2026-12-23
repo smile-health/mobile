@@ -1,6 +1,7 @@
 import React, { ComponentType, useMemo, useState } from 'react'
 import { TouchableOpacity, Text, View } from 'react-native'
 import { Icons } from '@/assets/icons'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { IOptions } from '@/models/Common'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -63,6 +64,7 @@ function PickerSelect({
   isLoading,
   isSearching,
 }: Readonly<Props>) {
+  const { masterName } = useLocalizedName()
   const [isOpenPickerSelect, setIsOpenPickerSelect] = useState(false)
 
   const togglePickerSelect = () => {
@@ -70,8 +72,8 @@ function PickerSelect({
   }
 
   const valueText = useMemo(
-    () => data.find((d) => d.value === value)?.label,
-    [data, value]
+    () => masterName(data.find((d) => d.value === value)?.label),
+    [data, value, masterName]
   )
 
   const renderComponent = () => {

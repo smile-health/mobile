@@ -40,7 +40,7 @@ function TransactionDiscardItem({
   } = item
   const { user } = useAppSelector(authState)
   const { t } = useLanguage()
-  const { activityName } = useLocalizedName()
+  const { activityName, masterName } = useLocalizedName()
 
   const handlePressItem = () => onPress(item)
 
@@ -68,7 +68,10 @@ function TransactionDiscardItem({
           label={t('label.activity')}
           value={activityName(activity?.name)}
         />
-        <InfoRow label={t('label.reason')} value={transaction_reason.title} />
+        <InfoRow
+          label={t('label.reason')}
+          value={masterName(transaction_reason.title)}
+        />
       </View>
       <View className='mt-1 mb-2 pb-1 border-b border-quillGrey gap-y-1'>
         <InfoRow label={t('label.opening_stock')} value={opening_qty} />

@@ -7,6 +7,7 @@ import PickerSelect, {
   PickerComponentProps,
 } from '@/components/filter/PickerSelect'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { IOptions } from '@/models/Common'
 import { TransactionListFilter as ListFilter } from '@/models/transaction/Transaction'
 import { getMaterialOption } from '@/services/features'
@@ -45,6 +46,7 @@ function TransactionListFilter(props: Readonly<TransactionFilterProp>) {
   const { filterText, filter, onApply, onOpenFilter, onResetFilter } = props
   const materialList = useAppSelector(getMaterialOption)
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   const shouldShowAppliedFilter = Object.values(filterText).some(
     (value) => !!value
@@ -133,7 +135,7 @@ function TransactionListFilter(props: Readonly<TransactionFilterProp>) {
               <Text className={AppStyles.textBoldSmall}>
                 {t('label.transaction_type')}:{' '}
                 <Text className={AppStyles.textRegularSmall}>
-                  {filterText.trxType ?? t('label.all')}
+                  {masterName(filterText.trxType) || t('label.all')}
                 </Text>
               </Text>
             </View>

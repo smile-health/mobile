@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { ParseKeys, TFunction } from 'i18next'
 import { FieldValue } from '@/components/list/FieldValue'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { OrderDetailResponse } from '@/models/order/OrderDetail'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -44,13 +45,14 @@ const OrderDetailsSection = ({
   orderStatus,
   t,
 }: OrderDetailsSectionProps) => {
+  const { masterName } = useLocalizedName()
   const { IS_ORDER_FULFILLED, IS_ORDER_CONFIRMED, IS_ORDER_PENDING } =
     orderStatus
 
   const fieldConfigs = [
     {
       label: 'label.delivery_type',
-      value: order.delivery_type || '-',
+      value: masterName(order.delivery_type) || '-',
     },
     {
       label: 'label.contract_number',

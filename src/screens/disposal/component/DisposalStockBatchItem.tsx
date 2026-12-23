@@ -4,6 +4,7 @@ import ActivityLabel from '@/components/ActivityLabel'
 import { InfoRow } from '@/components/list/InfoRow'
 import Separator from '@/components/separator/Separator'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { DisposalDetailMaterialStockItem } from '@/models/disposal/DisposalStock'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -23,12 +24,13 @@ interface MaterialBatchItemProps {
 
 function DisposalQuantityRenderer({ disposals, qtyType }) {
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
 
   return disposals.map((item) => (
     <InfoRow
       key={`${qtyType}-${item.disposal_stock_id}`}
       label={t('disposal.reason_qty', {
-        reason: item.transaction_reason.title,
+        reason: masterName(item.transaction_reason.title),
         interpolation: { escapeValue: false },
       })}
       value={numberFormat(item[`disposal_${qtyType}_qty`] ?? 0)}

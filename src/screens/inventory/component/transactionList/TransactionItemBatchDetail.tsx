@@ -35,7 +35,7 @@ function TransactionItemBatchDetail({
   patients,
 }: Readonly<Props>) {
   const { t } = useLanguage()
-  const { activityName } = useLocalizedName()
+  const { activityName, masterName } = useLocalizedName()
   const { year, price, budget_source } = purchase
   const isPurchase = !!purchase?.id
   const hasPatient = patients.length > 0
@@ -44,7 +44,7 @@ function TransactionItemBatchDetail({
     (item: TransactionPatient, index: number) => {
       const isSequence = item.vaccine_sequence?.id && item.vaccine_method?.id
       const vaccineSequence = isSequence
-        ? `${item.vaccine_method.title} (${item.vaccine_sequence.title})`
+        ? `${masterName(item.vaccine_method.title)} (${masterName(item.vaccine_sequence.title)})`
         : undefined
       return (
         <View
@@ -63,7 +63,7 @@ function TransactionItemBatchDetail({
         </View>
       )
     },
-    [t]
+    [masterName, t]
   )
 
   return (
@@ -101,7 +101,7 @@ function TransactionItemBatchDetail({
         <View className='border-t border-quillGrey pt-1 gap-y-1'>
           <InfoRow
             label={t('label.budget_source')}
-            value={budget_source?.name ?? '-'}
+            value={masterName(budget_source?.name) || '-'}
           />
           <InfoRow label={t('label.budget_year')} value={year ?? '-'} />
           <InfoRow

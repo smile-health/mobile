@@ -3,6 +3,7 @@ import { View, Text } from 'react-native'
 import { TFunction } from 'i18next'
 import { Icons } from '@/assets/icons'
 import { Button } from '@/components/buttons'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { EventReportDetailResponse } from '@/models/order/EventReportDetail'
 import AppStyles from '@/theme/AppStyles'
 import { cn } from '@/theme/theme-config'
@@ -87,53 +88,57 @@ const StatusHistory = React.memo(
     t: TFunction
     onViewOrderDetail: () => void
     onViewPackingSlip: () => void
-  }) => (
-    <View className='px-4 py-3'>
-      <Text className={cn(AppStyles.textBold, 'text-base mb-1 text-gray-500')}>
-        {t('ticket.status_history')}
-      </Text>
-      {history?.map((item) => (
-        <View
-          key={`${item.status_label}-${item.created_at}-${item?.created_by?.firstname}`}
-          className='flex-row justify-between'>
-          <Text className='text-xs text-gray-500 mt-1'>
-            {item.status_label}
-          </Text>
-          <Text className='text-xs text-darkGray mt-1'>
-            {t('label.date_by_name', {
-              date: convertString(item.created_at, SHORT_DATE_TIME_FORMAT),
-              name: item?.created_by?.firstname ?? '-',
-            })}
-          </Text>
-        </View>
-      ))}
-      {Boolean(ticketDetail?.order_id) && (
-        <View className='mt-6 flex-row justify-start'>
-          <Button
-            preset='outlined-primary'
-            LeftIcon={Icons.IcOrderDetail}
-            containerClassName='items-start justify-start gap-x-2'
-            text={t('ticket.view_order_detail')}
-            onPress={onViewOrderDetail}
-          />
-        </View>
-      )}
+  }) => {
+    const { masterName } = useLocalizedName()
+    return (
+      <View className='px-4 py-3'>
+        <Text
+          className={cn(AppStyles.textBold, 'text-base mb-1 text-gray-500')}>
+          {t('ticket.status_history')}
+        </Text>
+        {history?.map((item) => (
+          <View
+            key={`${item.status_label}-${item.created_at}-${item?.created_by?.firstname}`}
+            className='flex-row justify-between'>
+            <Text className='text-xs text-gray-500 mt-1'>
+              {masterName(item.status_label)}
+            </Text>
+            <Text className='text-xs text-darkGray mt-1'>
+              {t('label.date_by_name', {
+                date: convertString(item.created_at, SHORT_DATE_TIME_FORMAT),
+                name: item?.created_by?.firstname ?? '-',
+              })}
+            </Text>
+          </View>
+        ))}
+        {Boolean(ticketDetail?.order_id) && (
+          <View className='mt-6 flex-row justify-start'>
+            <Button
+              preset='outlined-primary'
+              LeftIcon={Icons.IcOrderDetail}
+              containerClassName='items-start justify-start gap-x-2'
+              text={t('ticket.view_order_detail')}
+              onPress={onViewOrderDetail}
+            />
+          </View>
+        )}
 
-      {Boolean(ticketDetail?.slip_link) && (
-        <View className='mt-4 flex-row justify-start'>
-          <Button
-            preset='outlined-primary'
-            LeftIcon={Icons.IcLink}
-            containerClassName='items-start justify-start gap-x-2'
-            text={t('ticket.view_packing_slip_link')}
-            onPress={onViewPackingSlip}
-          />
-        </View>
-      )}
+        {Boolean(ticketDetail?.slip_link) && (
+          <View className='mt-4 flex-row justify-start'>
+            <Button
+              preset='outlined-primary'
+              LeftIcon={Icons.IcLink}
+              containerClassName='items-start justify-start gap-x-2'
+              text={t('ticket.view_packing_slip_link')}
+              onPress={onViewPackingSlip}
+            />
+          </View>
+        )}
 
-      <View className='mt-4 h-2 bg-[#F1F5F9] mx-[-14px]' />
-    </View>
-  )
+        <View className='mt-4 h-2 bg-[#F1F5F9] mx-[-14px]' />
+      </View>
+    )
+  }
 )
 StatusHistory.displayName = 'StatusHistory'
 
@@ -158,6 +163,7 @@ const TicketDetailHeader: React.FC<TicketDetailHeaderProps> = ({
   onViewOrderDetail,
   onViewPackingSlip,
 }) => {
+  const { masterName } = useLocalizedName()
   const statusLabel = useMemo(
     () =>
       findStatusLabelTicket(
@@ -190,7 +196,7 @@ const TicketDetailHeader: React.FC<TicketDetailHeaderProps> = ({
   return (
     <View className='bg-white'>
       <StatusHeader
-        statusLabel={statusLabel}
+        statusLabel={masterName(statusLabel)}
         createdAt={ticketDetail?.created_at}
         statusId={ticketDetail?.status_id}
       />

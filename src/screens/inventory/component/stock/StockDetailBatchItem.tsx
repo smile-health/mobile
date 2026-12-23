@@ -4,6 +4,7 @@ import { Icons } from '@/assets/icons'
 import { Button } from '@/components/buttons'
 import { InfoRow } from '@/components/list/InfoRow'
 import { useLanguage } from '@/i18n/useLanguage'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { Stock } from '@/models/shared/Material'
 import AppStyles from '@/theme/AppStyles'
 import colors from '@/theme/colors'
@@ -22,6 +23,7 @@ function StockDetailBatchItem({
 }: Readonly<StockDetailBatchItemProps>) {
   const { budget_source } = item
   const { t } = useLanguage()
+  const { masterName } = useLocalizedName()
   const [openDetail, setOpenDetail] = useState(false)
 
   const toggleDetailBottomSheet = () => setOpenDetail((prev) => !prev)
@@ -47,7 +49,7 @@ function StockDetailBatchItem({
             </View>
             <InfoRow
               label={t('asset.budget_source')}
-              value={budget_source?.name ?? '-'}
+              value={masterName(budget_source?.name) || '-'}
             />
           </View>
         )}

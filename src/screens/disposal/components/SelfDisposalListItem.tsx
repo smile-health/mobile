@@ -40,7 +40,7 @@ function StockChangeInfo({ Icon, label, value }) {
 
 function SelfDisposalListItem({ item }: Readonly<SelfDisposalListItemProps>) {
   const { t } = useLanguage()
-  const { activityName } = useLocalizedName()
+  const { activityName, masterName } = useLocalizedName()
   const batch = item.disposal_stock.batch
   const { firstname, lastname } = item.user_created
   const itemLabel = disposalItemLabel[DISPOSAL_TYPE.SELF]
@@ -93,7 +93,7 @@ function SelfDisposalListItem({ item }: Readonly<SelfDisposalListItemProps>) {
         </View>
         <InfoRow
           label={t('label.reason')}
-          value={transactionReason()}
+          value={masterName(transactionReason())}
           valueClassName={AppStyles.textBoldSmall}
         />
       </View>
@@ -106,7 +106,7 @@ function SelfDisposalListItem({ item }: Readonly<SelfDisposalListItemProps>) {
         />
         <InfoRow
           label={t('disposal.method')}
-          value={item.disposal_method.title}
+          value={masterName(item.disposal_method.title)}
         />
         <InfoRow
           label={t('disposal.disposal_number')}

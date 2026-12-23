@@ -5,6 +5,7 @@ import { useFormContext } from 'react-hook-form'
 import ActivityLabel from '@/components/ActivityLabel'
 import { InputNumber } from '@/components/forms'
 import { InfoRow } from '@/components/list/InfoRow'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import { IShipmentDetailStockItem } from '@/models/disposal/DisposalShipmentStatus'
 import AppStyles, { flexStyle } from '@/theme/AppStyles'
 import { getTestID, numberFormat } from '@/utils/CommonUtils'
@@ -23,6 +24,7 @@ interface Props {
 type ReceivedQtyName = `items.${number}.stocks.${number}.received_qty`
 
 const ShipmentStockSection = ({ items, title, t }) => {
+  const { masterName } = useLocalizedName()
   if (items.length === 0) return null
   return (
     <View className='mt-2 pt-1 border-t border-t-lightGreyMinimal'>
@@ -31,7 +33,7 @@ const ShipmentStockSection = ({ items, title, t }) => {
         <InfoRow
           key={item.reason_id}
           label={t('disposal.reason_qty', {
-            reason: item.reason_title,
+            reason: masterName(item.reason_title),
             interpolation: { escapeValue: false },
           })}
           value={numberFormat(item.qty)}

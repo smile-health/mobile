@@ -3,6 +3,7 @@ import { getCountryName } from '@/components/phone-input/countryNames'
 import { convertString } from '@/utils/DateFormatUtils'
 import {
   getLocalizedActivityName,
+  getLocalizedMasterName,
   getLocalizedProgramName,
   getLocalizedRoleName,
 } from '@/utils/LocalizedNameUtils'
@@ -55,5 +56,22 @@ describe('Russian', () => {
     expect(getLocalizedActivityName('Rutin', 'ru')).toBe('Плановая иммунизация')
     expect(getLocalizedRoleName('Manufaktur', 'ru')).toBe('Производитель')
     expect(getCountryName('RU')).toBe('Россия')
+  })
+
+  it.each([
+    ['Others', 'Прочее'],
+    ['Lainnya', 'Прочее'],
+    ['Referral Back', 'Обратное направление'],
+    ['Low Stock', 'Низкий запас'],
+    ['Population Growth', 'Рост населения'],
+    ['Outbreak', 'Вспышка заболевания'],
+    ['Last Mile', 'Конечное распределение'],
+    ['Self Disposal', 'Самостоятельное уничтожение'],
+    ['Need Repair', 'Требует ремонта'],
+    ['VVM A', 'VVM A'],
+    ['Nama Baru', 'Nama Baru'],
+  ])('translates master data %s', (name, expected) => {
+    expect(getLocalizedMasterName(name, 'ru')).toBe(expected)
+    expect(getLocalizedMasterName(name, 'id')).toBe(name)
   })
 })

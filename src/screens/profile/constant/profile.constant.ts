@@ -9,7 +9,10 @@ import {
   LONG_DATE_FORMAT,
 } from '@/utils/Constants'
 import { convertString } from '@/utils/DateFormatUtils'
-import { getLocalizedRoleName } from '@/utils/LocalizedNameUtils'
+import {
+  getLocalizedMasterName,
+  getLocalizedRoleName,
+} from '@/utils/LocalizedNameUtils'
 
 export type SectionData = {
   label: string
@@ -127,7 +130,7 @@ export const getDetailSection = (
         },
         {
           label: t('label.tag'),
-          value: entity.tag,
+          value: getLocalizedMasterName(entity.tag, language),
           id: 'detail-entity-tag',
         },
       ],

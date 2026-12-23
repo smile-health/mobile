@@ -2,6 +2,7 @@ import React from 'react'
 import { View, Text } from 'react-native'
 import { TFunction } from 'i18next'
 import { InfoRow } from '@/components/list/InfoRow'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import AppStyles from '@/theme/AppStyles'
 import { numberFormat } from '@/utils/CommonUtils'
 import { DISPOSAL_TYPE, disposalItemLabel } from '../../disposal-constant'
@@ -14,13 +15,14 @@ interface Props {
 }
 
 const ShipmentStockSection = ({ title, reason, qty, t }) => {
+  const { masterName } = useLocalizedName()
   if (!qty) return null
   return (
     <View className='mt-2 pt-1 border-t border-t-lightGreyMinimal'>
       <Text className={AppStyles.labelBold}>{title}</Text>
       <InfoRow
         label={t('disposal.reason_qty', {
-          reason,
+          reason: masterName(reason),
           interpolation: { escapeValue: false },
         })}
         value={numberFormat(qty)}

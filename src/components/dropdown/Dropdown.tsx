@@ -11,6 +11,7 @@ import { Control, useController } from 'react-hook-form'
 import { Dropdown as BaseDropdown } from 'react-native-element-dropdown'
 import { DropdownProps as BaseDropdownProps } from 'react-native-element-dropdown/lib/typescript/components/Dropdown/model'
 import { Icons } from '@/assets/icons'
+import { useLocalizedName } from '@/i18n/useLocalizedName'
 import AppStyles from '@/theme/AppStyles'
 import colors from '@/theme/colors'
 import fonts from '@/theme/fonts'
@@ -43,7 +44,12 @@ export interface DropdownProps<T> extends Omit<
 
 const haveValue = (value) => ![undefined, null, ''].includes(value)
 
+// Teks yang ditampilkan; field asli tidak diubah supaya nilai form, payload,
+// dan testID tetap memakai data backend.
+const DISPLAY_LABEL = '__displayLabel'
+
 export default function Dropdown<T>(props: Readonly<DropdownProps<T>>) {
+  const { masterName } = useLocalizedName()
   const {
     data,
     control,
@@ -134,9 +140,24 @@ export default function Dropdown<T>(props: Readonly<DropdownProps<T>>) {
     return data.find((d) => d[valueField] === field.value)
   }, [data, field.value, valueField])
 
+  const displayData = useMemo(
+    () =>
+      data.map((item) => {
+        const itemLabel = item[labelField]
+        return {
+          ...item,
+          [DISPLAY_LABEL]:
+            typeof itemLabel === 'string' ? masterName(itemLabel) : itemLabel,
+        }
+      }),
+    [data, labelField, masterName]
+  )
+
   const showReset = !!defaultValue && withReset
 
-  const onChange = (item: T) => {
+  const onChange = (displayItem: T) => {
+    const item =
+      data.find((d) => d[valueField] === displayItem[valueField]) ?? displayItem
     if (onChangeValue) {
       onChangeValue(item)
     }
@@ -200,12 +221,13 @@ export default function Dropdown<T>(props: Readonly<DropdownProps<T>>) {
         selectedTextStyle={styles.selectedText}
         inputSearchStyle={styles.inputSearch}
         valueField={valueField}
-        labelField={labelField}
+        labelField={DISPLAY_LABEL as keyof T}
+        itemTestIDField={labelField as string}
         renderRightIcon={renderRightIcon}
         disable={disable}
         onChange={onChange}
         value={defaultValue}
-        data={data}
+        data={displayData}
         placeholder={conditionalPlaceholder}
         {...rest}
       />
