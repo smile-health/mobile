@@ -64,7 +64,7 @@
     "i18next-resources-to-backend": "^1.2.4",
     "intl-pluralrules": "^2.0.1",
     "libphonenumber-js": "^1.13.15",
-    "nativewind": "^4.1.23",
+    "nativewind": "^4.2.7",
     "react": "19.3.0",
     "react-hook-form": "^7.91.0",
     "react-i18next": "18.0.0",
