@@ -7,16 +7,22 @@ import { useAppDispatch } from '@/services/store'
 import { removeMultipleLocalData } from '@/storage'
 import { StorageKey } from '@/storage/types'
 import { syncNativeDirection } from './direction'
+import { SUPPORTED_LANGUAGES } from './language'
 import { TxCode } from '.'
 
 export type LanguageOption = { code: TxCode; name: string }
 
-export const languageOptions: LanguageOption[] = [
-  { code: 'id', name: 'Indonesia' },
-  { code: 'en', name: 'English' },
-  { code: 'ar', name: 'العربية' },
-  { code: 'ru', name: 'Русский' },
-]
+const LANGUAGE_NAMES: Record<TxCode, string> = {
+  id: 'Indonesia',
+  en: 'English',
+  ar: 'العربية',
+  ru: 'Русский',
+  zh: '简体中文',
+}
+
+export const languageOptions: LanguageOption[] = SUPPORTED_LANGUAGES.map(
+  (code) => ({ code, name: LANGUAGE_NAMES[code] })
+)
 
 export const useLanguage = () => {
   const dispatch = useAppDispatch()
