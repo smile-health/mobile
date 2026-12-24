@@ -1286,7 +1286,7 @@ export const MASTER_NAMES: Record<string, Record<string, string>> = {
     reguler: '常规',
     regular: '常规',
     buffer_pusat: '中央缓冲库存',
-    referral_back: '转回原机构',
+    referral_back: '转回基层就诊',
     central_distribution: '中央分发',
     extermination: '销毁',
     empty: '-',

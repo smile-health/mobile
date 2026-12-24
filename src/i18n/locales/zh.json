@@ -290,7 +290,7 @@
     "available": "可用",
     "allocated": "已分配",
     "updated_date": "更新日期",
-    "vendor": "供应商",
+    "vendor": "供货方",
     "customer": "收货方",
     "order": "订单",
     "order_details": "订单详情",
@@ -528,7 +528,7 @@
       "customer_vendor": "收货方和供货方",
       "distribution_customer": "分发收货方",
       "consumption_customer": "末端分发收货方",
-      "vendor": "供应商"
+      "vendor": "供货方"
     }
   },
   "order": {
@@ -577,7 +577,7 @@
     "allocated_qty_entered": "已录入分配数量{{qty}}",
     "info_select_actual_date": "所选日期不能晚于今天",
     "purpose": {
-      "sales": "供应商",
+      "sales": "供货方",
       "purchase": "收货方"
     },
     "status": {
