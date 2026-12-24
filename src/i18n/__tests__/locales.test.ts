@@ -27,7 +27,13 @@ const flatKeys = (value: unknown, prefix = ''): string[] =>
 describe('Arabic locale', () => {
   it('is registered as resource and selectable language', () => {
     expect(resources.ar.translation).toBeDefined()
-    expect(languageOptions.map((l) => l.code)).toEqual(['id', 'en', 'ar', 'ru'])
+    expect(languageOptions.map((l) => l.code)).toEqual([
+      'id',
+      'en',
+      'ar',
+      'ru',
+      'zh',
+    ])
   })
 
   it('covers every English key', () => {
