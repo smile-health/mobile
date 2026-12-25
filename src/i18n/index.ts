@@ -11,6 +11,7 @@ import LangEn from './locales/en.json'
 import LangId from './locales/id.json'
 import LangJa from './locales/ja.json'
 import LangRu from './locales/ru.json'
+import LangSw from './locales/sw.json'
 import LangZh from './locales/zh.json'
 
 export type TxCode = keyof typeof resources
@@ -22,6 +23,7 @@ export const resources = {
   ru: { translation: LangRu },
   zh: { translation: LangZh },
   ja: { translation: LangJa },
+  sw: { translation: LangSw },
 } satisfies Record<SupportedLanguage, unknown>
 
 // Runs for the initial language too: init() emits `languageChanged`.
