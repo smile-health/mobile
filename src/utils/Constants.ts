@@ -22,6 +22,7 @@ export const LangCode = {
   ru: 'ru',
   zh: 'zh',
   ja: 'ja',
+  hi: 'hi',
 }
 
 export const deviceTypes = {

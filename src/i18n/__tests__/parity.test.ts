@@ -8,13 +8,14 @@ import {
 import { MASTER_NAMES } from '@/utils/MasterNames'
 import ar from '../locales/ar.json'
 import en from '../locales/en.json'
+import hi from '../locales/hi.json'
 import id from '../locales/id.json'
 import ja from '../locales/ja.json'
 import ru from '../locales/ru.json'
 import zh from '../locales/zh.json'
 
 /** Tambahkan bahasa baru di sini; semua pemeriksaan di bawah ikut berlaku. */
-const LOCALES: Record<string, unknown> = { ar, en, ru, zh, ja }
+const LOCALES: Record<string, unknown> = { ar, en, ru, zh, ja, hi }
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/
 
 const flatten = (
