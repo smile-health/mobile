@@ -41,8 +41,12 @@ describe('Swahili', () => {
     ).toBe('Chanjo')
     expect(getLocalizedActivityName('Rutin', 'sw')).toBe('Chanjo ya kawaida')
     expect(getLocalizedRoleName('Manufaktur', 'sw')).toBe('Mtengenezaji')
-    expect(getLocalizedMasterName('Last Mile', 'sw')).toBe('Usambazaji wa mwisho')
-    expect(getLocalizedMasterName('Need Repair', 'sw')).toBe('Inahitaji ukarabati')
+    expect(getLocalizedMasterName('Last Mile', 'sw')).toBe(
+      'Usambazaji wa mwisho'
+    )
+    expect(getLocalizedMasterName('Need Repair', 'sw')).toBe(
+      'Inahitaji ukarabati'
+    )
     expect(getLocalizedMasterName('Nama Baru', 'sw')).toBe('Nama Baru')
     expect(getCountryName('JP')).toBe('Japani')
   })

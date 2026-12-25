@@ -1,7 +1,16 @@
 import * as Localization from 'expo-localization'
 
 /** Bahasa yang tampil di pemilih bahasa. Tambahkan setelah kamusnya lengkap. */
-export const SUPPORTED_LANGUAGES = ['id', 'en', 'ar', 'ru', 'zh', 'ja', 'sw'] as const
+export const SUPPORTED_LANGUAGES = [
+  'id',
+  'en',
+  'ar',
+  'ru',
+  'zh',
+  'ja',
+  'fr',
+  'sw',
+] as const
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]
 
 export const DEFAULT_LANGUAGE: SupportedLanguage = 'en'
