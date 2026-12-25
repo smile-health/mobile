@@ -8,7 +8,9 @@ import { setDayjsLocale } from './dayjsLocale'
 import { resolveAppLanguage, SupportedLanguage } from './language'
 import LangAr from './locales/ar.json'
 import LangEn from './locales/en.json'
+import LangEs from './locales/es.json'
 import LangFr from './locales/fr.json'
+import LangHi from './locales/hi.json'
 import LangId from './locales/id.json'
 import LangJa from './locales/ja.json'
 import LangRu from './locales/ru.json'
@@ -26,6 +28,8 @@ export const resources = {
   ja: { translation: LangJa },
   fr: { translation: LangFr },
   sw: { translation: LangSw },
+  es: { translation: LangEs },
+  hi: { translation: LangHi },
 } satisfies Record<SupportedLanguage, unknown>
 
 // Runs for the initial language too: init() emits `languageChanged`.

@@ -21,6 +21,8 @@ const LANGUAGE_NAMES: Record<TxCode, string> = {
   ja: '日本語',
   fr: 'Français',
   sw: 'Kiswahili',
+  es: 'Español',
+  hi: 'हिन्दी',
 }
 
 export const languageOptions: LanguageOption[] = SUPPORTED_LANGUAGES.map(
