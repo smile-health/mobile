@@ -241,7 +241,7 @@
     "old_password": "Old Password",
     "new_password": "New Password",
     "password_confirmation": "Confirm New Password",
-    "expired": "Expired",
+    "expired": "Expired Date",
     "production_by": "Production By",
     "production_date": "Production Date",
     "vaccination_type": "Vaccination Type",
