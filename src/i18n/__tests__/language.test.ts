@@ -13,7 +13,7 @@ describe('language', () => {
     expect(toSupportedLanguage('ar')).toBe('ar')
     expect(toSupportedLanguage('AR-ma')).toBe('ar')
     expect(toSupportedLanguage('id')).toBe('id')
-    expect(toSupportedLanguage('fr')).toBeUndefined()
+    expect(toSupportedLanguage('xx')).toBeUndefined()
     expect(toSupportedLanguage(null)).toBeUndefined()
   })
 
@@ -23,7 +23,7 @@ describe('language', () => {
 
   it('follows a supported device language when nothing is saved', () => {
     expect(resolveAppLanguage(undefined, 'ar')).toBe('ar')
-    expect(resolveAppLanguage(null, 'fr')).toBe('en')
+    expect(resolveAppLanguage(null, 'xx')).toBe('en')
     expect(resolveAppLanguage('xx', null)).toBe('en')
   })
 

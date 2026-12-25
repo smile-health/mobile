@@ -22,6 +22,9 @@ export const LangCode = {
   ru: 'ru',
   zh: 'zh',
   ja: 'ja',
+  fr: 'fr',
+  sw: 'sw',
+  es: 'es',
   hi: 'hi',
 }
 
