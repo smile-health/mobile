@@ -488,7 +488,7 @@
       "num_near_ed": "{{total}} article(s) arrivant à péremption dans les 30 jours"
     },
     "menu": {
-      "inventory": "Inventaire",
+      "inventory": "Stocks",
       "order": "Commande",
       "disposal": "Élimination",
       "assets": "Équipements",
@@ -565,7 +565,7 @@
     "projected_total_order_volume": "Projection du volume total des commandes (litres)",
     "net_storage_capacity": "Capacité nette de stockage (litres)",
     "percentage_used_capacity": "Projection du pourcentage utilisé",
-    "accept_warning_title": "Avant de cliquer sur « Recevoir la commande »…",
+    "accept_warning_title": "Avant de cliquer sur « Réceptionner la commande »…",
     "accept_warning_subtitle": "Veuillez revérifier attentivement le nombre d’articles et le numéro de lot. Si des données ne correspondent pas, ne cliquez pas sur Recevoir et signalez-le au service d’assistance.",
     "confirmed": "Confirmé",
     "ordered": "Commandé",
