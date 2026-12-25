@@ -241,7 +241,7 @@
     "old_password": "كلمة المرور القديمة",
     "new_password": "كلمة مرور جديدة",
     "password_confirmation": "تأكيد كلمة المرور الجديدة",
-    "expired": "منتهي الصلاحية",
+    "expired": "تاريخ الانتهاء",
     "production_by": "جهة التصنيع",
     "production_date": "تاريخ الإنتاج",
     "vaccination_type": "نوع التطعيم",
