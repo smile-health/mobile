@@ -1270,8 +1270,10 @@ export const MASTER_NAMES: Record<string, Record<string, string>> = {
     in_side_building_returns: 'Retour interne à l’établissement',
     ads_dropper_bocor: 'Fuite d’ADS/de compte-gouttes',
     ads_dropper_leaks: 'Fuite d’ADS/de compte-gouttes',
-    ads_dropper_bocor_cacat_produksi: 'Fuite d’ADS/de compte-gouttes (défaut de fabrication)',
-    ads_dropper_leaking_manufacturing_defect: 'Fuite d’ADS/de compte-gouttes (défaut de fabrication)',
+    ads_dropper_bocor_cacat_produksi:
+      'Fuite d’ADS/de compte-gouttes (défaut de fabrication)',
+    ads_dropper_leaking_manufacturing_defect:
+      'Fuite d’ADS/de compte-gouttes (défaut de fabrication)',
     dosis_kurang: 'Doses insuffisantes',
     less_dosages: 'Doses insuffisantes',
     perpanjangan_ed: 'Prolongation de la date de péremption',
@@ -1293,7 +1295,8 @@ export const MASTER_NAMES: Record<string, Record<string, string>> = {
     producer: 'Fabricant',
     ministry_of_health: 'Ministère de la Santé',
     provincial_health_office: 'Direction provinciale de la santé',
-    city_district_health_office: 'Direction de la santé du district/de la ville',
+    city_district_health_office:
+      'Direction de la santé du district/de la ville',
     community_health_center: 'Centre de santé (Puskesmas)',
     sub_community_health_center: 'Poste de santé auxiliaire (Pustu)',
     village_community_health_center: 'Centre de santé de village (PKL)',
@@ -1347,7 +1350,8 @@ export const MASTER_NAMES: Record<string, Record<string, string>> = {
     received_from_others: 'Reçu d’autres sources',
     different_batch_than_received: 'Lot différent de celui reçu',
     different_dose_than_received: 'Dose différente de celle reçue',
-    different_expiry_date_than_received: 'Date de péremption différente de celle reçue',
+    different_expiry_date_than_received:
+      'Date de péremption différente de celle reçue',
     not_yet_entered_in_smile: 'Pas encore saisi dans SMILE',
     apbn: 'Budget de l’État (APBN)',
     apbd: 'Budget régional (APBD)',
@@ -1366,7 +1370,8 @@ export const MASTER_NAMES: Record<string, Record<string, string>> = {
     hibah_yki: 'Don - YKI',
     hibah_tb_reach: 'Don - TB REACH',
     hibah_tb_care: 'Don - TB CARE',
-    badan_nasional_penanggulangan_bencana: 'Agence nationale de gestion des catastrophes (BNPB)',
+    badan_nasional_penanggulangan_bencana:
+      'Agence nationale de gestion des catastrophes (BNPB)',
     anggaran_operational_rumah_sakit: 'Budget de fonctionnement de l’hôpital',
     vaksin: 'Vaccin',
     vaccine: 'Vaccin',
@@ -1523,8 +1528,10 @@ export const MASTER_NAMES: Record<string, Record<string, string>> = {
     laporkan_kejadian: 'Signaler un incident',
     updated: 'Mis à jour',
     diperbarui: 'Mis à jour',
-    consumption_minus_return_of_health_facilities: 'Consommation moins retours des établissements de santé',
-    konsumsi_dikurangi_pengembalian_faskes: 'Consommation moins retours des établissements de santé',
+    consumption_minus_return_of_health_facilities:
+      'Consommation moins retours des établissements de santé',
+    konsumsi_dikurangi_pengembalian_faskes:
+      'Consommation moins retours des établissements de santé',
     consumed: 'Consommation moins retours des établissements de santé',
     discarded: 'Mis au rebut',
     defect: 'Mis au rebut',
@@ -1565,17 +1572,23 @@ export const MASTER_NAMES: Record<string, Record<string, string>> = {
     initial_stock_input: 'Saisie du stock initial',
     expired_ed: 'Périmé',
     direct_purchase: 'Achat direct',
-    wrong_batch_ed_order_received: 'Lot/Date de péremption incorrects à la réception',
-    salah_batch_ed_pesanan_diterima: 'Lot/Date de péremption incorrects à la réception',
-    moh_sampling_test_prepare_minutes: 'Test par échantillonnage du ministère de la Santé (préparer le procès-verbal)',
-    uji_sampling_kemenkes_siapkan_berita_acara: 'Test par échantillonnage du ministère de la Santé (préparer le procès-verbal)',
-    missing_vaccines_prepare_document: 'Vaccins manquants (préparer le procès-verbal)',
+    wrong_batch_ed_order_received:
+      'Lot/Date de péremption incorrects à la réception',
+    salah_batch_ed_pesanan_diterima:
+      'Lot/Date de péremption incorrects à la réception',
+    moh_sampling_test_prepare_minutes:
+      'Test par échantillonnage du ministère de la Santé (préparer le procès-verbal)',
+    uji_sampling_kemenkes_siapkan_berita_acara:
+      'Test par échantillonnage du ministère de la Santé (préparer le procès-verbal)',
+    missing_vaccines_prepare_document:
+      'Vaccins manquants (préparer le procès-verbal)',
     vaksin_hilang_siapkan_berita_acara: 'Manquant (préparer un procès-verbal)',
     reduce_stock: 'Retrait de stock',
     last_mile: 'Distribution du dernier kilomètre',
     distribution_last_mile: 'Distribution du dernier kilomètre',
     return_from_last_mile: 'Retour du dernier kilomètre',
-    return_distribution_last_mile: 'Retour de distribution du dernier kilomètre',
+    return_distribution_last_mile:
+      'Retour de distribution du dernier kilomètre',
   },
   ja: {
     pengeluaran: '払出',

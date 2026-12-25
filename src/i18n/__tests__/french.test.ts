@@ -34,7 +34,7 @@ describe('French', () => {
     expect(items(0)).toBe('0 article')
     expect(items(1)).toBe('1 article')
     expect(items(2)).toBe('2 articles')
-    expect(items(1000000)).toBe('1000000 articles')
+    expect(items(1_000_000)).toBe('1000000 articles')
   })
 
   it('formats month names in the app language with Latin digits', () => {
@@ -52,7 +52,9 @@ describe('French', () => {
     expect(getLocalizedProgramName({ key: 'hiv', name: 'HIV' }, 'fr')).toBe(
       'VIH'
     )
-    expect(getLocalizedActivityName('Rutin', 'fr')).toBe('Vaccination de routine')
+    expect(getLocalizedActivityName('Rutin', 'fr')).toBe(
+      'Vaccination de routine'
+    )
     expect(getLocalizedRoleName('Manufaktur', 'fr')).toBe('Fabricant')
     expect(getCountryName('FR')).toBe('France')
   })
