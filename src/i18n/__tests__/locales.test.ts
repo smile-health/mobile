@@ -34,6 +34,8 @@ describe('Arabic locale', () => {
       'ru',
       'zh',
       'ja',
+      'fr',
+      'sw',
       'es',
     ])
   })

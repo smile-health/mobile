@@ -8,6 +8,8 @@ export const SUPPORTED_LANGUAGES = [
   'ru',
   'zh',
   'ja',
+  'fr',
+  'sw',
   'es',
 ] as const
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number]

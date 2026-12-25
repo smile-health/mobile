@@ -8,10 +8,12 @@ import { setDayjsLocale } from './dayjsLocale'
 import { resolveAppLanguage, SupportedLanguage } from './language'
 import LangAr from './locales/ar.json'
 import LangEn from './locales/en.json'
-import LangEs from './locales/es.json'
+import LangFr from './locales/fr.json'
 import LangId from './locales/id.json'
 import LangJa from './locales/ja.json'
 import LangRu from './locales/ru.json'
+import LangSw from './locales/sw.json'
+import LangEs from './locales/es.json'
 import LangZh from './locales/zh.json'
 
 export type TxCode = keyof typeof resources
@@ -23,6 +25,8 @@ export const resources = {
   ru: { translation: LangRu },
   zh: { translation: LangZh },
   ja: { translation: LangJa },
+  fr: { translation: LangFr },
+  sw: { translation: LangSw },
   es: { translation: LangEs },
 } satisfies Record<SupportedLanguage, unknown>
 
