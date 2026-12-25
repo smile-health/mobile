@@ -12,10 +12,11 @@ import fr from '../locales/fr.json'
 import id from '../locales/id.json'
 import ja from '../locales/ja.json'
 import ru from '../locales/ru.json'
+import sw from '../locales/sw.json'
 import zh from '../locales/zh.json'
 
 /** Tambahkan bahasa baru di sini; semua pemeriksaan di bawah ikut berlaku. */
-const LOCALES: Record<string, unknown> = { ar, en, ru, zh, ja, fr }
+const LOCALES: Record<string, unknown> = { ar, en, ru, zh, ja, fr, sw }
 const PLURAL_SUFFIX = /_(zero|one|two|few|many|other)$/
 
 const flatten = (
