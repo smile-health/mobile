@@ -19,6 +19,7 @@ const LANGUAGE_NAMES: Record<TxCode, string> = {
   ru: 'Русский',
   zh: '简体中文',
   ja: '日本語',
+  es: 'Español',
 }
 
 export const languageOptions: LanguageOption[] = SUPPORTED_LANGUAGES.map(
