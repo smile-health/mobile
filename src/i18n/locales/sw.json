@@ -597,6 +597,13 @@
       "central_distribution": "Usambazaji wa kitaifa",
       "relocation": "Uhamisho"
     },
+    "detail_title": {
+      "request": "Maelezo ya agizo - {{id}}",
+      "distribution": "Maelezo ya usambazaji - {{id}}",
+      "return": "Maelezo ya urejeshaji - {{id}}",
+      "central_distribution": "Maelezo ya usambazaji wa kitaifa - {{id}}",
+      "relocation": "Maelezo ya uhamisho - {{id}}"
+    },
     "service": {
       "regular": "Kawaida",
       "provincial_buffer": "Akiba ya tahadhari ya mkoa",

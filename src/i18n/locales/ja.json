@@ -597,6 +597,13 @@
       "central_distribution": "中央配布",
       "relocation": "移管"
     },
+    "detail_title": {
+      "request": "注文の詳細 - {{id}}",
+      "distribution": "配布の詳細 - {{id}}",
+      "return": "返品の詳細 - {{id}}",
+      "central_distribution": "中央配布の詳細 - {{id}}",
+      "relocation": "移管の詳細 - {{id}}"
+    },
     "service": {
       "regular": "通常",
       "provincial_buffer": "州バッファー",

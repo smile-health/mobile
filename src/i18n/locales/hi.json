@@ -597,6 +597,13 @@
       "central_distribution": "केंद्रीय वितरण",
       "relocation": "स्थानांतरण"
     },
+    "detail_title": {
+      "request": "ऑर्डर विवरण - {{id}}",
+      "distribution": "वितरण विवरण - {{id}}",
+      "return": "वापसी विवरण - {{id}}",
+      "central_distribution": "केंद्रीय वितरण विवरण - {{id}}",
+      "relocation": "स्थानांतरण विवरण - {{id}}"
+    },
     "service": {
       "regular": "नियमित",
       "provincial_buffer": "प्रांतीय बफ़र",

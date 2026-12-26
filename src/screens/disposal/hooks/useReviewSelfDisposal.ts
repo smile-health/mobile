@@ -81,7 +81,7 @@ export default function useReviewSelfDisposal() {
 
       await createSelfDisposal(payload).unwrap()
       dispatch(clearDisposal())
-      showSuccess(t('disposal.success_create_disposal_shipment'))
+      showSuccess(t('disposal.success_create_self_disposal'))
       navigateAndReset(
         [
           { name: 'Workspace' },

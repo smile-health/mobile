@@ -599,6 +599,13 @@
       "central_distribution": "Distribución central",
       "relocation": "Reubicación"
     },
+    "detail_title": {
+      "request": "Detalles del pedido - {{id}}",
+      "distribution": "Detalles de la distribución - {{id}}",
+      "return": "Detalles de la devolución - {{id}}",
+      "central_distribution": "Detalles de la distribución central - {{id}}",
+      "relocation": "Detalles de la reubicación - {{id}}"
+    },
     "service": {
       "regular": "Regular",
       "provincial_buffer": "Reserva provincial",

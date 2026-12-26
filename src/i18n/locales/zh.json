@@ -597,6 +597,13 @@
       "central_distribution": "中央分发",
       "relocation": "调拨"
     },
+    "detail_title": {
+      "request": "订单详情 - {{id}}",
+      "distribution": "分发详情 - {{id}}",
+      "return": "退回详情 - {{id}}",
+      "central_distribution": "中央分发详情 - {{id}}",
+      "relocation": "调拨详情 - {{id}}"
+    },
     "service": {
       "regular": "常规",
       "provincial_buffer": "省级缓冲",
