@@ -597,6 +597,13 @@
       "central_distribution": "التوزيع المركزي",
       "relocation": "نقل الموقع"
     },
+    "detail_title": {
+      "request": "طلب التفاصيل - {{id}}",
+      "distribution": "التوزيع التفاصيل - {{id}}",
+      "return": "إرجاع التفاصيل - {{id}}",
+      "central_distribution": "التوزيع المركزي التفاصيل - {{id}}",
+      "relocation": "نقل الموقع التفاصيل - {{id}}"
+    },
     "service": {
       "regular": "عادي",
       "provincial_buffer": "مخزون احتياطي للمحافظة",

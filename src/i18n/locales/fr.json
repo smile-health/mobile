@@ -51,7 +51,7 @@
     "cancel_relocation": "Annuler le redéploiement",
     "confirm_order": "Confirmer la commande",
     "back_to_material": "Retour à la liste des articles",
-    "view_active_ingredient": "Voir les principes actifs",
+    "view_active_ingredient": "Voir les modèles de produit",
     "delete": "Supprimer",
     "allocate_stock": "Allouer le stock",
     "ship_order": "Expédier la commande",
@@ -350,8 +350,8 @@
     "pending": "En attente",
     "search": "Rechercher",
     "search_result_for": "Résultats de recherche pour",
-    "active_ingredient_material": "Article principe actif",
-    "active_ingredient_material_list": "Liste des articles principes actifs",
+    "active_ingredient_material": "Modèle de produit",
+    "active_ingredient_material_list": "Liste des modèles de produit",
     "trademark_material": "Article de marque",
     "shipment_id": "ID d’expédition",
     "list_added_item": "Liste des articles ajoutés",
@@ -598,6 +598,13 @@
       "return": "Retour",
       "central_distribution": "Distribution centrale",
       "relocation": "Redéploiement"
+    },
+    "detail_title": {
+      "request": "Détails de la commande - {{id}}",
+      "distribution": "Détails de la distribution - {{id}}",
+      "return": "Détails du retour - {{id}}",
+      "central_distribution": "Détails de la distribution centrale - {{id}}",
+      "relocation": "Détails du redéploiement - {{id}}"
     },
     "service": {
       "regular": "Régulier",

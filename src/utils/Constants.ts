@@ -306,6 +306,14 @@ export const orderTypeNames: Record<number, ParseKeys> = {
   [ORDER_TYPE.RELOCATION]: 'order.type.relocation',
 }
 
+export const orderDetailTitles = {
+  [ORDER_TYPE.REQUEST]: 'order.detail_title.request',
+  [ORDER_TYPE.DISTRIBUTION]: 'order.detail_title.distribution',
+  [ORDER_TYPE.RETURN]: 'order.detail_title.return',
+  [ORDER_TYPE.CENTRAL_DISTRIBUTION]: 'order.detail_title.central_distribution',
+  [ORDER_TYPE.RELOCATION]: 'order.detail_title.relocation',
+} as const
+
 export const orderServiceNames: Record<number, ParseKeys> = {
   1: 'order.service.regular',
   2: 'order.service.provincial_buffer',

@@ -597,6 +597,13 @@
       "central_distribution": "Central Distribution",
       "relocation": "Relocation"
     },
+    "detail_title": {
+      "request": "Order Details - {{id}}",
+      "distribution": "Distribution Details - {{id}}",
+      "return": "Return Details - {{id}}",
+      "central_distribution": "Central Distribution Details - {{id}}",
+      "relocation": "Relocation Details - {{id}}"
+    },
     "service": {
       "regular": "Regular",
       "provincial_buffer": "Provincial Buffer",

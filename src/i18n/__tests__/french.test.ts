@@ -11,6 +11,7 @@ import { setDayjsLocale } from '../dayjsLocale'
 import { isRtlLanguage, toIntlLocale } from '../direction'
 import { resolveAppLanguage } from '../language'
 import fr from '../locales/fr.json'
+import id from '../locales/id.json'
 
 jest.mock('expo-localization', () => ({
   getLocales: () => [{ languageCode: 'en', languageTag: 'en-US' }],
@@ -35,6 +36,18 @@ describe('French', () => {
     expect(items(1)).toBe('1 article')
     expect(items(2)).toBe('2 articles')
     expect(items(1_000_000)).toBe('1000000 articles')
+  })
+
+  it('puts the noun after "Détails" in order titles', async () => {
+    const i18n = i18next.createInstance()
+    await i18n.init({
+      lng: 'fr',
+      resources: { fr: { translation: fr }, id: { translation: id } },
+    })
+    const title = (lng: string) =>
+      i18n.t('order.detail_title.request', { id: 12, lng })
+    expect(title('fr')).toBe('Détails de la commande - 12')
+    expect(title('id')).toBe('Pesanan Rincian - 12')
   })
 
   it('formats month names in the app language with Latin digits', () => {

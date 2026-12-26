@@ -12,7 +12,7 @@ import {
   SHORT_DATE_FORMAT,
   SHORT_DATE_TIME_FORMAT,
   ORDER_STATUS,
-  orderTypeNames,
+  orderDetailTitles,
 } from '@/utils/Constants'
 import { convertString } from '@/utils/DateFormatUtils'
 import BadgeIntegrationOrder from './BadgeIntegrationOrder'
@@ -178,8 +178,11 @@ export function OrderInformation({
   )
 
   const orderTitle = useMemo(() => {
-    const orderType = t(orderTypeNames[order?.type] || '')
-    return `${orderType} ${t('label.details')} - ${order.id}`
+    const titleKey =
+      orderDetailTitles[order?.type as keyof typeof orderDetailTitles]
+    return titleKey
+      ? t(titleKey, { id: order.id })
+      : `${t('label.details')} - ${order.id}`
   }, [order?.type, order.id, t])
 
   const badgeIntegrationType = order?.metadata?.client_key

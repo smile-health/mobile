@@ -600,6 +600,13 @@
       "central_distribution": "Централизованное распределение",
       "relocation": "Перераспределение"
     },
+    "detail_title": {
+      "request": "Заказ Подробности - {{id}}",
+      "distribution": "Распределение Подробности - {{id}}",
+      "return": "Возврат Подробности - {{id}}",
+      "central_distribution": "Централизованное распределение Подробности - {{id}}",
+      "relocation": "Перераспределение Подробности - {{id}}"
+    },
     "service": {
       "regular": "Обычная",
       "provincial_buffer": "Резерв провинции",

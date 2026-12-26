@@ -603,6 +603,13 @@
       "central_distribution": "Pusat Distribusi",
       "relocation": "Relokasi"
     },
+    "detail_title": {
+      "request": "Pesanan Rincian - {{id}}",
+      "distribution": "Distribusi Rincian - {{id}}",
+      "return": "Pengembalian Rincian - {{id}}",
+      "central_distribution": "Pusat Distribusi Rincian - {{id}}",
+      "relocation": "Relokasi Rincian - {{id}}"
+    },
     "service": {
       "regular": "Reguler",
       "provincial_buffer": "Buffer Provinsi",
